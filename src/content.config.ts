@@ -63,6 +63,9 @@ const tools = defineCollection({
     updated: z.coerce.date(), // date the facts on this page were last checked
     logoDomain: z.string().optional(), // domain to take the logo from, if different from the website's
     logo: z.string().optional(), // official logo file, e.g. /logos/x.svg (only from the company's press kit / with permission)
+    image: z.string().optional(), // own illustration or licensed image shown under the hero, e.g. /images/companies/x.svg
+    imageAlt: z.string().optional(),
+    imageCredit: z.string().optional(), // e.g. "Illustration: solarwo.news"
     sponsored: z.boolean().default(false), // paid listing → "Sponsored" label
     affiliated: z.boolean().default(false), // our own / related product → "Our product" disclosure
     featured: z.boolean().default(false), // shown first in "Discover AI Tools" on the homepage

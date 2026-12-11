@@ -159,6 +159,9 @@ collections:
       - { name: openSource, label: Open source / open weights, widget: boolean, required: false }
       - { name: logoDomain, label: "Logo domain (if different from website)", widget: string, required: false }
       - { name: logo, label: "Official logo (press kit / with permission only)", widget: image, required: false }
+      - { name: image, label: "Illustration (own or licensed only)", widget: image, required: false }
+      - { name: imageAlt, label: Illustration description (alt text), widget: string, required: false }
+      - { name: imageCredit, label: "Illustration credit (e.g. Illustration: solarwo.news)", widget: string, required: false }
       - { name: bestFor, label: Best for, widget: list, required: false }
       - name: features
         label: Key features
