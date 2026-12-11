@@ -108,6 +108,13 @@ const title = d.tagline ? `${d.name}: ${d.tagline}` : `${d.name} — ${label(d.c
     </div>
   </header>
 
+  {d.image && (
+    <figure class="tool-illustration">
+      <img src={d.image} alt={d.imageAlt ?? ''} width="1200" height="630" loading="eager" decoding="async" />
+      {d.imageCredit && <figcaption class="meta">{d.imageCredit}</figcaption>}
+    </figure>
+  )}
+
   {d.affiliated && (
     <p class="disclosure-note"><strong>Disclosure:</strong> this {DIR.singular.split(' ').pop()} is made by {SITE.title} or a company related to it. It is listed by the same standards as every other tool in the directory.</p>
   )}
@@ -258,6 +265,9 @@ const title = d.tagline ? `${d.name}: ${d.tagline}` : `${d.name} — ${label(d.c
   .tagline { margin: 0 0 10px; color: var(--muted); font-size: 1.12rem; }
   .tool-hero .badges { display: flex; flex-wrap: wrap; gap: 6px; }
   .tool-hero-cta { display: flex; flex-direction: column; align-items: flex-end; gap: 6px; }
+  .tool-illustration { margin: 0 0 28px; }
+  .tool-illustration img { display: block; width: 100%; height: auto; aspect-ratio: 1200 / 630; border-radius: 18px; background: var(--brand); box-shadow: 0 10px 30px rgba(0,0,0,.12); }
+  .tool-illustration figcaption { margin-top: 6px; }
   .visit { background: var(--brand); color: #fff; text-decoration: none; font-weight: 600; padding: 11px 20px; border-radius: 999px; white-space: nowrap; }
   .visit:hover { background: var(--brand-2); }
   .read-review { font-weight: 600; font-size: .92rem; color: var(--link); text-decoration: none; }
