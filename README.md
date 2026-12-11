@@ -1,3 +1,10 @@
+# solarwo.news — Solar World News
+
+Built from the [WO Media template](https://github.com/hogoai/wo-media) with the `solar` preset. Site settings: `src/site.config.ts`.
+To pull in template updates: `git remote add template https://github.com/hogoai/wo-media && git fetch template && git merge template/main`.
+
+---
+
 # WO Media — site template for WO Industry Media
 
 One codebase for every WO Industry Media site: English-language industry news from **Europe, the US and
