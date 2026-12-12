@@ -6,6 +6,9 @@ kind: news
 category: policy
 region: us
 tags: [Tax credits, OBBBA, Safe harbor, FEOC, Wood Mackenzie, SEIA]
+image: /images/news/us-solar-july-4-tax-credit-deadline-passes.jpg
+imageAlt: "Illustration: a waving US flag at dusk with Fourth of July fireworks, a calendar page for 4 July 2026 stamped deadline, and rows of solar panels"
+imageCredit: "Illustration: solarwo.news"
 sources:
   - https://www.canarymedia.com/articles/solar/solar-wind-trump-obstacles-tax-credits
   - https://www.eenews.net/articles/5-questions-answered-as-solar-tax-credits-phase-out/
