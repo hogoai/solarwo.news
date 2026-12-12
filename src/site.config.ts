@@ -210,6 +210,13 @@ export default defineSite({
         icon: 'M4 11l8-6 8 6 M6 9.5V19h12V9.5 M9 13h6v3H9z',
       },
       {
+        id: 'distributors',
+        label: 'Distribution & Wholesale',
+        short: 'Distributors',
+        intro: 'Wholesalers and distributors that supply installers with modules, inverters, storage and mounting systems.',
+        icon: 'M3 7h11v9H3z M14 10h4l3 3v3h-7 M7 19a1.5 1.5 0 1 0 0-.01 M17 19a1.5 1.5 0 1 0 0-.01',
+      },
+      {
         id: 'monitoring',
         label: 'Software & Monitoring',
         short: 'Software',
