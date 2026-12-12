@@ -4,8 +4,7 @@ No logos or third-party artwork: every shape is drawn here."""
 import math, random, os, sys
 
 W, H = 1200, 630
-OUT = sys.argv[1] if len(sys.argv) > 1 else "out"
-os.makedirs(OUT, exist_ok=True)
+OUT = sys.argv[1] if len(sys.argv) > 1 and __name__ == "__main__" else "out"
 FONT = "Inter, 'Segoe UI', Helvetica, Arial, sans-serif"
 
 
@@ -473,7 +472,9 @@ def cypress():
 
 ART = {"longi": longi, "trinasolar": trina, "sungrow": sungrow, "sma": sma, "ox2": ox2, "wacker": wacker,
        "first-solar": firstsolar, "nextpower": nextpower, "cypress-creek-energy": cypress}
-for name, fn in ART.items():
-    with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
-        f.write(fn())
-print("ok", len(ART))
+if __name__ == "__main__":
+    os.makedirs(OUT, exist_ok=True)
+    for name, fn in ART.items():
+        with open(os.path.join(OUT, f"{name}.svg"), "w") as f:
+            f.write(fn())
+    print("ok", len(ART))
