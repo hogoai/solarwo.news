@@ -17,6 +17,29 @@ const lead = (e: (typeof issues)[number]) => {
   const m = href.match(/^\/news\/([^/]+)\/?$/);
   return (m && bySlug.get(m[1])) || e;
 };
+// Past issues grouped by the month they were published (Berlin time), newest month first,
+// so the archive reads as "December 2026 · November 2026 …" instead of one long list.
+const monthKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit' });
+const monthName = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', month: 'long' });
+const monthShort = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Berlin', month: 'short' });
+const yearOf = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', year: 'numeric' });
+type Month = { id: string; name: string; short: string; year: string; items: typeof issues };
+const months: Month[] = [];
+for (const e of past) {
+  const id = monthKey.format(e.data.date).slice(0, 7); // "2026-11"
+  let m = months.at(-1);
+  if (!m || m.id !== id) {
+    m = { id, name: monthName.format(e.data.date), short: monthShort.format(e.data.date), year: yearOf.format(e.data.date), items: [] };
+    months.push(m);
+  }
+  m.items.push(e);
+}
+const issueSpan = (m: Month) => {
+  const nos = m.items.map((e) => e.data.issue).filter((n): n is number => typeof n === 'number');
+  if (!nos.length) return '';
+  const [lo, hi] = [Math.min(...nos), Math.max(...nos)];
+  return lo === hi ? `#${lo}` : `#${lo}–#${hi}`;
+};
 const range = (e: (typeof issues)[number]) =>
   e.data.weekStart && e.data.weekEnd ? formatRange(e.data.weekStart, e.data.weekEnd) : formatDate(e.data.date);
 
@@ -71,37 +94,72 @@ const jsonLd = {
 
   {past.length > 0 && (
     <section class="archive" aria-labelledby="archive-title">
-      <h2 id="archive-title">Past issues</h2>
-      <ul>
-        {past.map((e) => {
-          const l = lead(e);
-          return (
-            <li>
-              <a class="thumb-link" href={`/news/${e.id}/`} tabindex="-1" aria-hidden="true">
-                <Cover id={l.id} category={l.data.category} region={l.data.region} image={l.data.image} alt="" class="thumb" />
-                {e.data.issue && <span class="thumb-badge">#{e.data.issue}</span>}
+      <div class="archive-head">
+        <h2 id="archive-title">Past issues</h2>
+        {months.length > 1 && (
+          <nav class="month-nav" aria-label="Jump to month">
+            {months.map((m, i) => (
+              <a href={`#m-${m.id}`}>
+                {m.short}{(i === 0 || m.year !== months[i - 1]!.year) && ` ${m.year}`}
+                <span class="month-count">{m.items.length}</span>
               </a>
-              <div class="issue-text">
-                <p class="issue-meta"><span class="issue-no">{e.data.issue ? `Issue #${e.data.issue}` : 'Weekly'}</span> · <span class="issue-range">{range(e)}</span></p>
-                <a class="issue-title" href={`/news/${e.id}/`}>{e.data.title}</a>
-                {e.data.picks.length > 0 && (
-                  <ul class="issue-picks">
-                    {e.data.picks.slice(0, 3).map((p) => (
-                      <li><span class:list={['dot', p.region]} style={`background: var(--${p.region}-solid)`} aria-hidden="true"></span>{p.title}</li>
-                    ))}
-                  </ul>
-                )}
-              </div>
-            </li>
-          );
-        })}
-      </ul>
+            ))}
+          </nav>
+        )}
+      </div>
+      {months.map((m) => (
+        <section class="month" id={`m-${m.id}`} aria-labelledby={`mh-${m.id}`}>
+          <header class="month-head">
+            <h3 id={`mh-${m.id}`}>{m.name} <span class="month-year">{m.year}</span></h3>
+            <p class="month-meta">
+              {m.items.length} {m.items.length === 1 ? 'issue' : 'issues'}
+              {issueSpan(m) && <> · {issueSpan(m)}</>}
+            </p>
+          </header>
+          <ul class="issues">
+            {m.items.map((e) => {
+              const l = lead(e);
+              return (
+                <li>
+                  <a class="thumb-link" href={`/news/${e.id}/`} tabindex="-1" aria-hidden="true">
+                    <Cover id={l.id} category={l.data.category} region={l.data.region} image={l.data.image} alt="" class="thumb" />
+                    {e.data.issue && <span class="thumb-badge">#{e.data.issue}</span>}
+                  </a>
+                  <div class="issue-text">
+                    <p class="issue-meta"><span class="issue-no">{e.data.issue ? `Issue #${e.data.issue}` : 'Weekly'}</span> · <span class="issue-range">{range(e)}</span></p>
+                    <a class="issue-title" href={`/news/${e.id}/`}>{e.data.title}</a>
+                    {e.data.picks.length > 0 && (
+                      <ul class="issue-picks">
+                        {e.data.picks.slice(0, 3).map((p) => (
+                          <li><span class:list={['dot', p.region]} style={`background: var(--${p.region}-solid)`} aria-hidden="true"></span>{p.title}</li>
+                        ))}
+                      </ul>
+                    )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        </section>
+      ))}
     </section>
   )}
 </Base>
 
+<script>
+  // Measure the sticky site header so month headers line up right under it
+  const header = document.querySelector<HTMLElement>('.site-header');
+  const measure = () => {
+    const h = header?.offsetHeight ?? 0;
+    document.documentElement.style.setProperty('--header-h', `${h}px`);
+    document.documentElement.classList.toggle('slim-header', h > 0 && h <= 96);
+  };
+  measure();
+  addEventListener('resize', measure);
+</script>
+
 <style>
-  .weekly-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(36px, 6vw, 72px) max(5vw, 20px); background: linear-gradient(118deg, #0b2037, #123351); color: color-mix(in srgb, var(--accent) 6%, #fff); margin-bottom: 32px; }
+  .weekly-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; padding: clamp(36px, 6vw, 72px) max(5vw, 20px); background: linear-gradient(118deg, var(--hero-from), var(--hero-to)); color: color-mix(in srgb, var(--accent) 6%, #fff); margin-bottom: 32px; }
   .weekly-hero-inner { max-width: 640px; }
   .kicker { margin: 0 0 14px; color: color-mix(in srgb, var(--accent) 80%, #9fb2c4); font-size: .8rem; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
   .weekly-hero h1 { margin: 0; font-family: var(--head); font-size: clamp(1.8rem, 3.6vw, 2.8rem); line-height: 1.1; letter-spacing: -.025em; }
@@ -122,13 +180,30 @@ const jsonLd = {
   .how div { padding: 16px 18px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface); }
   .how strong { display: block; margin-bottom: 4px; font-family: var(--head); }
   .how span { color: var(--muted); font-size: .92rem; line-height: 1.45; }
-  .archive h2 { font-family: var(--head); font-size: 1.4rem; margin: 0 0 12px; }
-  .archive > ul { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--line); }
-  .archive > ul > li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--line); }
-  .thumb-link { position: relative; display: block; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px rgba(11, 39, 68, .12); transition: transform .15s ease, box-shadow .15s ease; }
-  .archive > ul > li:hover .thumb-link { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(11, 39, 68, .2); }
+  .archive-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 10px 20px; margin: 0 0 6px; }
+  .archive h2 { font-family: var(--head); font-size: 1.4rem; margin: 0; }
+  /* Month jump bar: one chip per month with the number of issues */
+  .month-nav { display: flex; flex-wrap: wrap; gap: 6px; }
+  .month-nav a { display: inline-flex; align-items: center; gap: 7px; padding: 5px 6px 5px 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font-size: .85rem; font-weight: 650; text-decoration: none; }
+  .month-nav a:hover { border-color: var(--link); color: var(--link); }
+  .month-count { min-width: 20px; padding: 1px 6px; border-radius: 999px; background: color-mix(in srgb, var(--link) 12%, transparent); color: var(--link); font-size: .75rem; font-weight: 750; text-align: center; }
+  /* Month section: a clear break between months, with a header that stays visible while scrolling */
+  .month { margin-top: 28px; scroll-margin-top: calc(var(--header-h, 72px) + 8px); }
+  .month-head { position: relative; z-index: 2; display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 12px 0 10px; border-bottom: 2px solid var(--ink); background: var(--bg); }
+  .month-head::before { content: ''; position: absolute; left: 0; top: -1px; width: 56px; height: 4px; border-radius: 0 0 3px 3px; background: var(--link); }
+  .month-head h3 { margin: 0; font-family: var(--head); font-size: 1.3rem; letter-spacing: -.01em; }
+  .month-year { color: var(--muted); font-weight: 600; }
+  .month-meta { margin: 0; color: var(--muted); font-size: .85rem; font-weight: 600; white-space: nowrap; }
+  /* Month headers stick below the site header while you scroll through that month. Only when the site
+     header is slim (desktop); on phones the header is tall, so the month headers scroll normally. */
+  :global(html.slim-header) .month-head { position: sticky; top: var(--header-h); }
+  .issues { margin: 0; padding: 0; list-style: none; }
+  .issues > li { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: 20px; align-items: start; padding: 18px 0; border-bottom: 1px solid var(--line); }
+  .issues > li:last-child { border-bottom: 0; }
+  .thumb-link { position: relative; display: block; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 14px color-mix(in srgb, var(--brand) 12%, transparent); transition: transform .15s ease, box-shadow .15s ease; }
+  .issues > li:hover .thumb-link { transform: translateY(-2px); box-shadow: 0 8px 22px color-mix(in srgb, var(--brand) 20%, transparent); }
   .archive :global(.thumb) { aspect-ratio: 1200 / 630; }
-  .thumb-badge { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 999px; background: rgba(11, 32, 55, .86); color: var(--accent); font-family: var(--head); font-size: .9rem; font-weight: 750; letter-spacing: .02em; }
+  .thumb-badge { position: absolute; left: 10px; top: 10px; padding: 4px 10px; border-radius: 999px; background: color-mix(in srgb, var(--brand) 86%, transparent); color: var(--accent); font-family: var(--head); font-size: .9rem; font-weight: 750; letter-spacing: .02em; }
   .issue-meta { margin: 0 0 4px; font-size: .85rem; }
   .issue-no { font-weight: 750; color: var(--link); }
   .issue-range { color: var(--muted); }
@@ -143,7 +218,9 @@ const jsonLd = {
   }
   @media (max-width: 560px) {
     .how { grid-template-columns: 1fr; }
-    .archive > ul > li { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; }
+    .issues > li { grid-template-columns: 112px minmax(0, 1fr); gap: 14px; }
+    .month-head h3 { font-size: 1.12rem; }
+    .month-nav { width: 100%; }
     .issue-title { font-size: 1rem; }
     .issue-picks { display: none; }
     .thumb-badge { left: 6px; top: 6px; padding: 2px 7px; font-size: .75rem; }

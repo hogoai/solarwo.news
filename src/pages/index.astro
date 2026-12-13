@@ -312,7 +312,7 @@ const latest = news.filter((article) => !topStories.some((top) => top.id === art
 
   .latest-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .tools-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .weekly-panel { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: clamp(48px, 7vw, 78px); padding: clamp(24px, 4vw, 40px); border: 1px solid color-mix(in srgb, var(--accent) 17%, transparent); border-radius: 18px; background: linear-gradient(118deg, #0b2037, #123351); color: color-mix(in srgb, var(--accent) 6%, #fff); }
+  .weekly-panel { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-top: clamp(48px, 7vw, 78px); padding: clamp(24px, 4vw, 40px); border: 1px solid color-mix(in srgb, var(--accent) 17%, transparent); border-radius: 18px; background: linear-gradient(118deg, var(--hero-from), var(--hero-to)); color: color-mix(in srgb, var(--accent) 6%, #fff); }
   .weekly-panel .section-kicker { color: color-mix(in srgb, var(--accent) 80%, #9fb2c4); }
   .weekly-panel p:not(.section-kicker) { max-width: 62ch; margin: 10px 0 0; color: rgba(243, 248, 252, .72); }
   .weekly-link { flex: none; display: inline-flex; align-items: center; gap: 10px; padding: 12px 16px; border: 1px solid rgba(243, 248, 252, .38); border-radius: 999px; color: #fff; font-size: .9rem; font-weight: 650; text-decoration: none; transition: background .15s, border-color .15s; }
