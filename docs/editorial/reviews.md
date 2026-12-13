@@ -119,6 +119,7 @@ The "At a glance" facts box shows the overall score, the score date and the evid
 
 - Scores run from 0 to 10 per criterion, weighted into an overall score with one decimal.
 - **Missing data scores "not rated"**, never a guess. If more than a third of the weight is not rated, publish no overall score.
+- The overall score is the weighted average of the rated criteria only (the weights of "not rated" criteria are left out), and the review says how many criteria were not rated.
 - Rubrics are fixed per category and published in this document. Changes to a rubric apply to all reviews in that category at the next update.
 - Price-value is rated against products in the same class on the same date.
 
