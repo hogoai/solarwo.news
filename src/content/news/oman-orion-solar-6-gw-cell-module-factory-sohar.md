@@ -11,6 +11,9 @@ sources:
   - https://www.energetica-india.net/news/oman-approves-investment-in-middle-easts-first-6-gw-integrated-solar-cell-and-module-manufacturing-plant
   - https://taiyangnews.info/markets/oman-backs-6-gw-solar-cell-module-manufacturing-project
   - https://www.pv-magazine.com/2026/07/17/oman-plans-6-gw-solar-cell-module-factory/
+image: /images/news/oman-orion-solar-6-gw-cell-module-factory-sohar.jpg
+imageAlt: "Illustration: through a pointed arch framed by an eight-point star pattern, a Gulf port at dusk with cranes, a container ship and a dhow; on the quay a factory labelled cells 6 GW, modules 3 GW and a conveyor turning wafers into cells and a solar module"
+imageCredit: "Illustration: solarwo.news"
 keyPoints:
   - "Future Fund Oman approved a $1.744 billion package of 105 projects that includes a solar cell and module factory by Orion Solar."
   - "The plant in SOHAR Port and Freezone is planned with 6 GW of annual cell capacity; reports put module capacity at 3 GW."
