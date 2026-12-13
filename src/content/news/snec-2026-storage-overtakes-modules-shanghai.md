@@ -5,7 +5,7 @@ date: 2026-06-08
 kind: news
 category: modules
 region: china
-tags: [SNEC, Shanghai, Energy storage, TOPCon, Back contact, Module prices]
+tags: [Trade fairs, SNEC, Shanghai, Energy storage, TOPCon, Back contact, Module prices]
 sources:
   - https://www.energy-storage.news/snec-2026-bess-overtakes-pv-modules-in-expo-floor-space-more-than-97gwh-of-deals-signed/
   - https://www.opis.com/resources/energy-market-news-from-opis/snec-26-chinese-solar-producers-push-high-efficiency-modules-as-margin-squeeze-deepens/

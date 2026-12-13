@@ -5,7 +5,7 @@ date: 2026-06-25
 kind: news
 category: grid
 region: europe
-tags: [Intersolar Europe, The smarter E Europe, Munich, Fraunhofer ISE, Renewables 24/7, Flexibility]
+tags: [Trade fairs, Intersolar Europe, The smarter E Europe, Munich, Fraunhofer ISE, Renewables 24/7, Flexibility]
 sources:
   - https://www.intersolar.de/press-release/post-show
   - https://www.thesmartere.de/neuigkeiten/erneuerbare-rund-um-die-uhr

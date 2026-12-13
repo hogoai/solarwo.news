@@ -5,7 +5,7 @@ date: 2026-06-23
 kind: news
 category: research
 region: europe
-tags: [The smarter E AWARD, Intersolar Europe, Munich, Huawei, Sungrow, Sodium-ion, Goldbeck Solar]
+tags: [Trade fairs, The smarter E AWARD, Intersolar Europe, Munich, Huawei, Sungrow, Sodium-ion, Goldbeck Solar]
 sources:
   - https://www.energyglobal.com/special-reports/23062026/the-smarter-e-europe-announces-award-winners/
   - https://www.thesmartere.de/rahmenprogramm/award-verleihung
