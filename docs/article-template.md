@@ -68,6 +68,7 @@ Two or three open questions or next dates.
      (3–5 bullets each, every bullet links to our report) · What to watch next week · sign-off with RSS link -->
 
 <!-- Reviews use instead: How we reviewed (blockquote) · What it is · What is new ·
-     Performance / In practice · Pricing (table) · Who should use it · Alternatives · Bottom line -->
+     Performance / In practice · Pricing (table) · Who should use it · Alternatives · Bottom line.
+     Full rules (desk review wording, no copied tables/seals/logos, scoring rubrics, right of reply): docs/editorial/reviews.md -->
 
 <!-- Technology: kind: technology; use existing category and region fields. Long-form technical analysis, with primary sources and clear distinctions between research, deployed products and conceptual architectures. -->
