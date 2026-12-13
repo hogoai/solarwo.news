@@ -72,7 +72,7 @@ Every directory entry gets a full profile built from `docs/tool-template.md`: ta
 
 ## Article format
 
-Every article is built from `docs/article-template.md`: a clear headline and deck, 3–5 key takeaways, an "At a glance" facts box, and a body of 550–900 words (news) or 450–700 words (reviews) structured as what happened, background, why it matters and what to watch. Reviews add a verdict, pros and cons, a pricing table and alternatives, and state how the review was done. Self-reported benchmarks are labelled as such. When facts change after publication, set `updated` and add a dated italic note rather than rewriting history.
+Every article is built from `docs/article-template.md`: a clear headline and deck, 3–5 key takeaways, an "At a glance" facts box, and a body of 550–900 words (news) or 450–700 words (reviews) structured as what happened, background, why it matters and what to watch. Reviews add a verdict, pros and cons, a pricing table and alternatives, and state how the review was done. Reviews and buyer's guides follow the full standard in `docs/editorial/reviews.md` (evidence tiers, copyright and seal rules, scoring rubrics, right of reply). Self-reported benchmarks are labelled as such. When facts change after publication, set `updated` and add a dated italic note rather than rewriting history.
 
 ## Technology
 Long-form technical analysis uses `kind: technology`, existing topic categories and region tags. Explain mechanisms, engineering constraints and practical applications; distinguish research prototypes, vendor claims and conceptual designs. Articles appear in `/technology/` and their region and topic archives, with a single canonical article URL.
