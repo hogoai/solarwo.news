@@ -11,6 +11,9 @@ sources:
   - https://www.pv-magazine.de/2026/07/14/photovoltaik-zubau-auf-wohngebauden-zieht-deutlich-an-bsw-solar-nennt-sondereffekte-als-grund/
   - https://taiyangnews.info/markets/germany-solar-additions-rise-9-percent-h1-2026
   - https://www.ingenieur.de/fachmedien/vdi-energie-umwelt/energie-vdi-energie-umwelt/erneuerbare-energien/photovoltaik-ausbau-waechst-wie-lange-noch/
+image: /images/news/germany-solar-h1-2026-7-4-gw-bsw-warns-eeg-reform.jpg
+imageAlt: "Illustration: a sunny street of German houses, some half-timbered, with solar panels on their red roofs, a sign reading plus 7.4 GW in the first half of 2026, and a storm cloud with lightning on the horizon labelled EEG 2027"
+imageCredit: "Illustration: solarwo.news"
 keyPoints:
   - "Germany installed about 7.4 GW of new solar capacity in January–June 2026, up from about 6.8 GW a year earlier."
   - "BSW-Solar attributes much of the growth to one-off effects: energy-crisis worries and a rush ahead of planned subsidy cuts."

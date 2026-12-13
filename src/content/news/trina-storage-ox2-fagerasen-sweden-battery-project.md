@@ -10,6 +10,9 @@ sources:
   - https://www.trinasolar.com/eu/Trina-Storage-and-OX2-strengthen-strategic-partnership-with-new-Swedish-BESS-project/
   - https://equalocean.com/news/2026071522031-three-chinese-storage-suppliers-secure-about-1-35gwh-new-european-orders
 logoDomain: trinasolar.com
+image: /images/news/trina-storage-ox2-fagerasen-sweden-battery-project.jpg
+imageAlt: "Illustration: green and violet northern lights over snowy fells and a pine forest in Sweden, with rows of white battery containers in a snow-covered clearing and a label reading Fageråsen, 50 MW / 209 MWh"
+imageCredit: "Illustration: solarwo.news"
 keyPoints:
   - "Trina Storage will supply a 50 MW / 209 MWh battery energy storage system for OX2's Fageråsen project in Sweden."
   - "It is the first European deployment of Trina's integrated Elementa 3 battery and Electra 13.8 AC platform."
