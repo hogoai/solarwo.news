@@ -12,6 +12,9 @@ sources:
   - https://www.pv-magazine.com/2026/07/29/chinas-solar-market-heads-for-first-annual-contraction-since-2019/
   - https://www.dealstreetasia.com/stories/chinas-new-solar-installations-fall-66-in-h1-as-pricing-reform-rush-unwinds-489909/
   - https://www.opis.com/resources/energy-market-news-from-opis/chinas-june-solar-additions-up-but-demand-outlook-stays-weak/
+image: /images/news/china-solar-installations-fall-66-percent-h1-2026-cpia.jpg
+imageAlt: "Illustration: two isometric solar fields at night, a large one labelled 212.21 GW for the first half of 2025 and a smaller one labelled 72.07 GW for the first half of 2026 inside a dashed outline of last year's size, with a red badge reading minus 66 percent"
+imageCredit: "Illustration: solarwo.news"
 keyPoints:
   - "China installed 72.07 GW of new solar capacity in January–June 2026, 66% less than the 212.21 GW of the first half of 2025."
   - "Output fell in every manufacturing segment, led by modules (-35.1%) and cells (-21.9%)."

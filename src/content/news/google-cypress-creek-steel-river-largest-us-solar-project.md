@@ -12,6 +12,9 @@ sources:
   - https://www.eenews.net/articles/googles-3-5b-solar-project-pushes-us-into-new-territory/
   - https://www.utilitydive.com/news/google-inks-deal-for-massive-arkansas-solar-and-storage-project/825432/
 logoDomain: google.com
+image: /images/news/google-cypress-creek-steel-river-largest-us-solar-project.jpg
+imageAlt: "Illustration in the style of a 1930s screen-printed public works poster: a rising sun over a river delta with rows of solar panels and battery containers, under a steel I-beam banner reading Steel River Arkansas and a plaque reading 2.5 GW solar plus 2.9 GWh storage by 2029"
+imageCredit: "Illustration: solarwo.news"
 keyPoints:
   - "Construction started on 14 July on Steel River Energy Center in Mississippi County, Arkansas, set to be the largest solar project in the US."
   - "The first two phases add 1.6 GWdc of solar and 1.9 GWh of batteries; the full project reaches 2.5 GWdc and 2.9 GWh by 2029."

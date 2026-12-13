@@ -13,6 +13,9 @@ sources:
   - https://www.pv-magazine.com/2026/07/15/longi-sets-new-world-record-with-35-5-efficient-perovskite-silicon-tandem-cell/
   - https://www.chinadaily.com.cn/a/202607/16/WS6a5847d5a310986e2b465972.html
 logoDomain: longi.com
+image: /images/news/longi-35-5-percent-perovskite-silicon-tandem-cell-record.jpg
+imageAlt: "Illustration: a glowing cross-section of a perovskite-silicon tandem cell, with light split into a spectrum so blue-green rays stop in the purple perovskite top cell and red rays reach the blue silicon bottom cell, beside an efficiency scale marking 35.5 percent above the previous 35.2 percent record"
+imageCredit: "Illustration: solarwo.news"
 keyPoints:
   - "LONGi reported a certified 35.5% conversion efficiency for a two-terminal crystalline silicon-perovskite tandem cell."
   - "The result was certified by the European Solar Test Installation (ESTI) and beats the company's previous 35.2%."

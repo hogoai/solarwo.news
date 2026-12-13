@@ -10,6 +10,9 @@ sources:
   - https://ember-energy.org/latest-insights/a-quarter-of-eu-power-came-from-solar-for-the-first-time-in-june
   - https://www.solarpowereurope.org/press-releases/europe-s-solar-fleet-saved-20-billion-in-gas-imports-since-middle-east-war-began
   - https://balkangreenenergynews.com/eu-solar-boom-cuts-gas-import-costs-by-eur-20-billion-since-middle-east-war-began/
+image: /images/news/eu-solar-quarter-of-power-june-2026-gas-savings.jpg
+imageAlt: "Illustration: a stained-glass rose window set in stone with twelve segments, the top three, a quarter of the window, glowing sun-gold, beside figures of 25 percent and 52 TWh of EU solar power in June 2026 and 20 billion euros of gas imports avoided"
+imageCredit: "Illustration: solarwo.news"
 keyPoints:
   - "Solar produced a record 52 TWh in the EU in June 2026, a 25% share and more than any other source, according to Ember."
   - "It is only the third month in which solar was the EU's largest power source, after June 2025 and May 2026."

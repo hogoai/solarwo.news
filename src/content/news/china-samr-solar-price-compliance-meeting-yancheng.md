@@ -13,6 +13,9 @@ sources:
   - https://taiyangnews.info/markets/chinese-regulator-issues-guidance-against-predatory-pv-pricing
   - https://www.pv-tech.org/china-national-standards-modules-polysilicon-inverters-efficiency/
   - https://www.pv-magazine.com/2026/07/10/china-polysilicon-prices-fall-as-output-rebounds-oversupply-persists/
+image: /images/news/china-samr-solar-price-compliance-meeting-yancheng.jpg
+imageAlt: "Illustration: a wooden abacus on a lacquer-red background whose beads are blue solar cells, 27 of them pushed up as if counted, next to a price tag reading price at least cost and a red square seal reading price compliance in Chinese"
+imageCredit: "Illustration: solarwo.news"
 keyPoints:
   - "China's State Administration for Market Regulation (SAMR) held a price-compliance meeting for the solar industry in Yancheng, Jiangsu, on 31 July."
   - "Companies were told to strengthen cost accounting, build internal price-compliance systems and review their own pricing."
