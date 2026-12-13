@@ -1,7 +1,7 @@
 ---
 title: "SNEC 2026: storage takes more halls than modules as solar makers fight for margin"
 description: "At the world's largest solar fair in Shanghai, battery storage filled six halls against four for PV modules. Module makers pushed efficiency while prices stayed near $0.11/W."
-date: 2026-06-08
+date: 2026-06-05
 kind: news
 category: modules
 region: china
