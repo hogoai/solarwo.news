@@ -13,6 +13,8 @@ sources:
   - https://www.fox-ess.com/Public/Uploads/uploadfile/files/20260605/ENEQ3300DatasheetV1.320260526.pdf
   - https://de.fox-ess.com/Public/Uploads/uploadfile/files/20260602/DEEQ3300DatasheetV1.320260602.pdf
   - https://www.solarserver.de/2026/03/06/stromspeicher-inspektion-2026-neuer-rekord-beim-system-performance-index/
+tools: [fox-ess]
+reviewOf: fox-ess
 image: /images/news/fox-ess-pq-h3-ultra-eq3300-review.jpg
 imageAlt: "Illustration: laboratory glassware on a bench, with 100 units of energy poured from a flask labelled in into a beaker labelled out that holds 97, while three small drops labelled conversion, standby and control fall into a dish, next to a stamp reading desk review"
 imageCredit: "Illustration: solarwo.news. Data: HTW Berlin / aquu, Stromspeicher-Inspektion 2026"

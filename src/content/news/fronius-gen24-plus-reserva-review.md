@@ -13,6 +13,8 @@ sources:
   - https://www.fronius.com/de/reserva
   - https://www.fronius.com/de-de/germany/solarenergie/eigenheim/produkte-und-loesungen/strom-speichern/reserva
   - https://www.fronius.com/de/solarenergie/eigenheim/kontakt/support-fuer-pv-anlagenbesitzer-eigenheim/garantie
+tools: [fronius]
+reviewOf: fronius
 image: /images/news/fronius-gen24-plus-reserva-review.jpg
 imageAlt: "Illustration: a street at night during a power cut, all houses dark except one, which glows warmly, powered by a battery tower and a hybrid inverter on its side wall, with three phase lines leading into the house and a stamp reading desk review"
 imageCredit: "Illustration: solarwo.news. Data: HTW Berlin / aquu, Stromspeicher-Inspektion 2026"
