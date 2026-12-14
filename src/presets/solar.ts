@@ -156,6 +156,7 @@ export default defineSite({
       { label: 'Storage for homes', path: 'storage-systems/?platform=residential', match: (d) => d.category === 'storage-systems' && d.platforms.includes('residential') },
       { label: 'Utility-scale', path: '?platform=utility', match: (d) => d.platforms.includes('utility') },
       { label: 'Start-ups', path: '?pricing=startup', match: (d) => d.pricing === 'startup' },
+      { label: 'O&M and recycling', path: 'om-recycling/', match: (d) => d.category === 'om-recycling' },
     ],
     categories: [
       {
@@ -221,6 +222,18 @@ export default defineSite({
         short: 'Software',
         intro: 'Monitoring, asset management, design and energy-management software.',
         icon: 'M4 5h16v11H4z M8 20h8 M12 16v4 M7 13l3-3 2 2 4-4',
+      },
+      {
+        id: 'om-recycling',
+        label: 'O&M, Reuse & Recycling',
+        short: 'O&M & Recycling',
+        intro: 'Operations and maintenance providers, second-life marketplaces, take-back schemes and recyclers that keep solar plants running and bring old modules back into the material cycle.',
+        icon: 'M7 7.5A6.5 6.5 0 0 1 18 9 M18 9V5.5 M18 9h-3.5 M17 16.5A6.5 6.5 0 0 1 6 15 M6 15v3.5 M6 15h3.5 M10.5 10.5h3v3h-3z',
+        subcategories: [
+          { id: 'om-services', label: 'Operations & maintenance', intro: 'Companies that operate, inspect, clean and repair solar plants.' },
+          { id: 'reuse', label: 'Reuse & second life', intro: 'Marketplaces and traders for used modules, spare parts and second-life equipment.' },
+          { id: 'recycling', label: 'Recycling & take-back', intro: 'Recyclers and producer take-back schemes for end-of-life modules.' },
+        ],
       },
       {
         id: 'materials',
