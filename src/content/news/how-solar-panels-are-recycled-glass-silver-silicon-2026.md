@@ -6,6 +6,7 @@ kind: technology
 category: research
 region: global
 tags: [Recycling, End of life, Silver, Silicon, Solar glass, Technology]
+tools: [reiling, solar-materials, flaxres, rosi, solarcycle, first-solar]
 image: /images/news/how-solar-panels-are-recycled-glass-silver-silicon-2026.jpg
 imageAlt: "Illustration: an exploded isometric drawing of a solar module's layers on a dark blueprint grid, attacked by four tools: shredder teeth, heat waves, a bright light flash and a chemical droplet, with recovered glass, aluminium, silicon and silver collected below"
 imageCredit: "Illustration: solarwo.news"

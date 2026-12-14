@@ -5,7 +5,7 @@ date: 2026-12-14
 category: markets
 region: global
 tags: [Recycling, End of life, Reuse, Second life, Reiling, Solar Materials, Flaxres, ROSI, SolarCycle, Comstock, First Solar]
-tools: [first-solar]
+tools: [reiling, solar-materials, flaxres, rosi, solarcycle, comstock-metals, first-solar]
 image: /images/news/solar-panel-recyclers-europe-us-2026-guide.jpg
 imageAlt: "Illustration: a transit-map style diagram with two coloured lines, a green reuse line and an orange recycling line, running between stations named after recycling sites in Europe and the US, such as Münster, Magdeburg, Dresden, Grenoble, Teruel, Cedartown and Silver Springs, around a loop back to new modules"
 imageCredit: "Illustration: solarwo.news"
