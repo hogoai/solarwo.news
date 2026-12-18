@@ -16,6 +16,9 @@ sources:
   - https://lightsourcebp.com/au/?p=484866
   - https://www.engie.es/wp-content/uploads/2026/06/NDP_-ENGIE-celebra-el-20-aniversario-de-la-Central-de-Ciclo-Combinado-de-Castelnou.pdf
   - https://www.longi.com/en/news/longi-one-snec/
+  - https://ecowende.nl/en/news/the-first-of-a-total-of-52-wind-turbines-installed/
+  - https://offshorewind.nwf.org/seabreeze-june-2026/
+  - https://www.power-technology.com/newsletters/european-energy-german-funding-hydrogen
 image: /images/news/weekly-2026-23-snec-storage-india-cells.jpg
 imageAlt: "Illustration: a large sundial seen from above whose hour marks are Monday to Friday, with five small engraved scenes for the week's stories and the shadow pointing to Friday"
 imageCredit: "Illustration: solarwo.news"
@@ -40,6 +43,22 @@ picks:
     href: /news/engie-castelnou-155-mw-solar-gas-plant-hybrid/
     region: europe
     summary: "Close to €100 million for a solar park around the 791 MW Castelnou combined-cycle station, sharing its grid connection."
+beyond:
+  - title: "First of 52 turbines installed at Ecowende, a 760 MW Dutch offshore wind farm"
+    href: https://ecowende.nl/en/news/the-first-of-a-total-of-52-wind-turbines-installed/
+    tech: "Offshore wind"
+    region: europe
+    summary: "Van Oord's vessel Boreas installed the first Vestas V236-15 MW turbine 53 km off IJmuiden on 30 May; the Shell, Eneco and Chubu project should supply about 3% of Dutch power demand."
+  - title: "New York and six other states sue over a cancelled offshore wind lease"
+    href: https://offshorewind.nwf.org/seabreeze-june-2026/
+    tech: "Offshore wind"
+    region: us
+    summary: "Seven north-eastern states challenged the federal decision to cancel a lease off New York and reimburse developer TotalEnergies."
+  - title: "European Energy wins German funding for 150 MW of hydrogen production in Denmark"
+    href: https://www.power-technology.com/newsletters/european-energy-german-funding-hydrogen
+    tech: "Hydrogen"
+    region: europe
+    summary: "The Danish developer, also active in solar, received German support for extra electrolyser capacity at Danish sites."
 keyPoints:
   - "Storage: batteries filled six of ten halls at SNEC, and LONGi and JinkoSolar presented storage as their second pillar."
   - "Trade: India's ALMM List-II took effect on 1 June, requiring Indian-made cells for most projects."

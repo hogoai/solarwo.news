@@ -43,6 +43,8 @@ export default defineSite({
   weekly: {
     name: 'SOLARWO Global Solar Weekly',
     pageTitle: 'Weekly: the week in solar',
+    beyondTitle: 'Beyond Solar',
+    beyondIntro: 'Wind, hydrogen and other clean energy news worth knowing this week.',
   },
 
   technology: {

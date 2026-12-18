@@ -174,6 +174,22 @@ const hasAside = Boolean(reviewed) || d.facts.length > 0 || relatedTools.length 
           <Content />
         </div>
 
+        {d.beyond.length > 0 && (
+          <section class="beyond" aria-labelledby="beyond-title">
+            <h2 id="beyond-title" class="box-label">{CONFIG.weekly.beyondTitle}</h2>
+            <p class="beyond-intro">{CONFIG.weekly.beyondIntro}</p>
+            <ul>
+              {d.beyond.map((b) => (
+                <li>
+                  <span class="beyond-tech">{b.tech}</span><span class:list={['pick-region', b.region]}>{label(b.region)}</span>
+                  <a href={b.href} rel="noopener" target="_blank">{b.title}</a>
+                  <p>{b.summary} <span class="beyond-src">Source: {hostname(b.href)}</span></p>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         {isReview && (d.pros.length > 0 || d.cons.length > 0) && (
           <section class="pc" aria-label="Pros and cons">
             <div class="pc-col pros"><h3>What we like</h3><ul>{d.pros.map((p) => <li>{p}</li>)}</ul></div>
@@ -301,6 +317,17 @@ const hasAside = Boolean(reviewed) || d.facts.length > 0 || relatedTools.length 
   .picks a { display: block; color: var(--ink); font-weight: 700; line-height: 1.35; text-decoration: none; }
   .picks a:hover { color: var(--link); text-decoration: underline; }
   .picks p { margin: 4px 0 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+  .beyond { margin: 32px 0; padding: 20px 22px; border: 1px dashed color-mix(in srgb, var(--brand-2) 55%, var(--line)); border-radius: var(--radius); background: color-mix(in srgb, var(--brand-2) 5%, var(--surface)); }
+  .beyond h2.box-label { margin: 0; font-family: var(--font); font-size: .72rem; color: var(--brand-2); }
+  .beyond-intro { margin: 4px 0 6px; color: var(--muted); font-size: .92rem; }
+  .beyond ul { margin: 0; padding: 0; list-style: none; }
+  .beyond li { padding: 12px 0; border-top: 1px solid var(--line); }
+  .beyond li:first-of-type { border-top: 0; }
+  .beyond-tech { display: inline-block; margin: 0 8px 3px 0; padding: 1px 8px; border-radius: 999px; background: var(--chip); font-size: .72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--ink); }
+  .beyond a { display: block; color: var(--ink); font-weight: 700; line-height: 1.35; text-decoration: none; }
+  .beyond a:hover { color: var(--link); text-decoration: underline; }
+  .beyond p { margin: 4px 0 0; color: var(--muted); font-size: .95rem; line-height: 1.5; }
+  .beyond-src { font-size: .8rem; opacity: .8; }
   .pick-region { display: inline-block; margin-bottom: 3px; font-size: .72rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
   .pick-region.europe { color: var(--europe); } .pick-region.us { color: var(--us); } .pick-region.china { color: var(--neg); }
   .takeaways li { position: relative; padding-left: 22px; margin: 8px 0; line-height: 1.55; }

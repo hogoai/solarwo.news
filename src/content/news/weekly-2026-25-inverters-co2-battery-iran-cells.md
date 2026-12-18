@@ -20,6 +20,9 @@ sources:
   - https://www.pv-magazine.com/2026/06/15/austria-allocates-e12-million-for-solar-plus-storage-rebates-2/
   - https://www.bmwet.gv.at/Presse/Archiv/BMWET-Pressemeldungen-2026/pa-bmwet-2026-06/Zweiter-EAG-F%C3%B6rdercall.html
   - https://www.energy-storage.news/energy-dome-invinity-energy-systems-advance-non-lithium-ldes-projects-in-the-us/
+  - https://www.oedigital.com/amp/news/540487-skyborn-secures-landmark-amazon-ppa-for-baltic-sea-offshore-wind-farm
+  - https://offshorewind.nwf.org/seabreeze-june-2026-2/
+  - https://biofuelsdigest.com/?p=1003135
 image: /images/news/weekly-2026-25-inverters-co2-battery-iran-cells.jpg
 imageAlt: "Illustration: a vintage world map drawn as a board game, with a winding path of numbered squares linking Europe, Arizona, Iran and India, a small illustrated token on each stop for the week's stories, and dice showing 1 to 5"
 imageCredit: "Illustration: solarwo.news"
@@ -44,6 +47,22 @@ picks:
     href: /news/fox-ess-pq-h3-ultra-eq3300-review/
     region: europe
     summary: "Our desk review of the system with the highest efficiency score in this year's HTW Berlin storage inspection."
+beyond:
+  - title: "Amazon signs Germany's largest PPA: 600 MW from the Gennaker offshore wind farm"
+    href: https://www.oedigital.com/amp/news/540487-skyborn-secures-landmark-amazon-ppa-for-baltic-sea-offshore-wind-farm
+    tech: "Offshore wind"
+    region: europe
+    summary: "The deal with Skyborn Renewables backs the 976.5 MW Baltic Sea project, due to start construction after financial close in summer 2026 and operate from late 2028."
+  - title: "US pays Invenergy $765 million to give up an offshore wind lease"
+    href: https://offshorewind.nwf.org/seabreeze-june-2026-2/
+    tech: "Offshore wind"
+    region: us
+    summary: "The Interior Department's third lease buyback, announced on 17 June, adds to a growing bill for cancelling US offshore wind areas."
+  - title: "Austria's Energie Steiermark takes FID on a 5 MW green hydrogen plant"
+    href: https://biofuelsdigest.com/?p=1003135
+    tech: "Hydrogen"
+    region: europe
+    summary: "The $29 million electrolyser project in Bergla is due to start construction in 2026."
 keyPoints:
   - "Industry: Europe's inverter manufacturing capacity passed 100 GW, the largest of any region outside China."
   - "Storage: Energy Dome, SRP and Google plan a 19 MW, 10-hour CO₂ battery at an Arizona power station."
