@@ -8,7 +8,7 @@ region: global
 issue: 3
 weekStart: 2026-06-15
 weekEnd: 2026-06-19
-tags: [Weekly, Inverters, Long-duration storage, Iran, India, Manufacturing]
+tags: [Weekly, Inverters, Long-duration storage, Iran, India, Manufacturing, Wind, Hydrogen]
 sources:
   - https://www.pv-tech.org/european-inverter-manufacturing-capacity-surpasses-100gw/
   - https://www.publicpower.org/periodical/article/srp-unveils-agreement-add-19-mw-long-duration-battery-system-grid

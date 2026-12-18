@@ -28,5 +28,8 @@ hydrogen and other clean energy that a solar reader should know about.
   and curtailment, corporate PPAs, developers active in both technologies, trade fairs.
 - **Format:** one headline and one sentence each, linking to the original source (also listed in
   `sources`). No own article is needed; write one only for an exceptional story.
+- **Tags:** add `Wind` (and `Hydrogen` etc. where relevant) to the weekly's `tags`, so the issue appears on
+  /tags/wind/. Own wind articles use the `Wind` tag plus the fair's name (e.g. `WindEnergy Hamburg`, `Husum Wind`)
+  and `Trade fairs`.
 - **Share:** keep other renewables to roughly a tenth of the site's output. They complement the solar
   coverage and do not replace it.

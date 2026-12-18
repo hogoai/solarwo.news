@@ -8,7 +8,7 @@ region: global
 issue: 1
 weekStart: 2026-06-01
 weekEnd: 2026-06-05
-tags: [Weekly, SNEC, India, Data centres, Hybrid power plants, Trade fairs]
+tags: [Weekly, SNEC, India, Data centres, Hybrid power plants, Trade fairs, Wind, Hydrogen]
 sources:
   - https://www.energy-storage.news/snec-2026-bess-overtakes-pv-modules-in-expo-floor-space-more-than-97gwh-of-deals-signed/
   - https://taiyangnews.info/markets/india-enforces-almm-list-ii-for-solar-cells
