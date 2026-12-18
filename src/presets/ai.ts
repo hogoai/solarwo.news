@@ -42,6 +42,8 @@ export default defineSite({
   weekly: {
     name: 'AIWO Global AI Weekly',
     pageTitle: 'Weekly: the week in AI',
+    beyondTitle: 'Beyond AI',
+    beyondIntro: 'Chips, robotics and other technology news worth knowing this week.',
   },
 
   technology: {

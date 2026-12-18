@@ -42,6 +42,17 @@ const news = defineCollection({
     picks: z
       .array(z.object({ title: z.string(), href: z.string(), region: z.enum(REGIONS), summary: z.string() }))
       .default([]), // "Top stories of the week": 5 picks, most important first, linking to our own reports
+    beyond: z
+      .array(
+        z.object({
+          title: z.string(),
+          href: z.string().url(), // the original source (we usually have no own report on these)
+          tech: z.string(), // short label, e.g. "Offshore wind", "Hydrogen"
+          region: z.enum(REGIONS),
+          summary: z.string(),
+        }),
+      )
+      .default([]), // weekly.beyondTitle box: 1–3 items from neighbouring industries (see docs/editorial/<preset>.md)
   }),
 });
 

@@ -16,6 +16,9 @@ sources:
   - https://www.ess-news.com/2026/06/10/grenergy-inaugurates-3-5-gwh-battery-project-in-chile-expands-atacama-plans/
   - https://www.opis.com/?p=42876
   - https://www.repsol.com/en/press-room/press-releases/2026/repsol-masdar-partner-849-million-renewables-portfolio-spain/index.cshtml
+  - https://www.offshorewind.biz/2026/06/12/france-launches-massive-tender-for-seven-floating-four-fixed-bottom-offshore-wind-farms/
+  - https://www.rwe.com/en/press/rwe-ag/2026-06-11-rwe-completes-installation-of-all-turbines-at-sofia-offshore-wind-farm/
+  - https://chronicle.lu/category/energy/61709-luxembourg-hydrogen-valley-project-to-enter-implementation-phase
 image: /images/news/weekly-2026-24-solar-beats-coal-court-safe-harbor.jpg
 imageAlt: "Illustration: a vintage broadsheet newspaper front page titled The Solar Weekly, Number 2, with five columns, each with a small engraved picture for one of the week's stories"
 imageCredit: "Illustration: solarwo.news"
@@ -40,6 +43,22 @@ picks:
     href: /news/masdar-repsol-705-mw-spain-portfolio-stake/
     region: europe
     summary: "A 49.99% stake in 13 wind farms and six solar parks, valued at €849 million."
+beyond:
+  - title: "France opens its largest offshore wind tender: 11 projects, about 10 GW"
+    href: https://www.offshorewind.biz/2026/06/12/france-launches-massive-tender-for-seven-floating-four-fixed-bottom-offshore-wind-farms/
+    tech: "Offshore wind"
+    region: europe
+    summary: "The AO10 round, published on 11 June, covers seven floating and four fixed-bottom sites off Normandy, Brittany, the Atlantic coast and the Mediterranean."
+  - title: "All 100 turbines installed at RWE's 1.4 GW Sofia offshore wind farm"
+    href: https://www.rwe.com/en/press/rwe-ag/2026-06-11-rwe-completes-installation-of-all-turbines-at-sofia-offshore-wind-farm/
+    tech: "Offshore wind"
+    region: europe
+    summary: "Cadeler's Wind Peak finished installing the Siemens Gamesa SG 14-222 turbines on Dogger Bank, 195 km off north-east England; full operation is planned by the end of 2026."
+  - title: "Luxembourg's hydrogen valley reaches final investment decision"
+    href: https://chronicle.lu/category/energy/61709-luxembourg-hydrogen-valley-project-to-enter-implementation-phase
+    tech: "Hydrogen"
+    region: europe
+    summary: "Enovos approved LuxHyVal on 9 June, a 5 MW electrolyser running on renewable power for industry and transport."
 keyPoints:
   - "Policy: a US court vacated IRS Notice 2025-42 on 6 June, restoring the 5% safe harbour for wind and large solar."
   - "Generation: solar out-produced coal in the US for a full month for the first time, with a record 45.5 TWh in May."

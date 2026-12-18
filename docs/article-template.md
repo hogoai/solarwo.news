@@ -38,6 +38,12 @@ facts:                          # 4–6 label/value pairs for the "At a glance" 
 #     href: /news/<slug>/
 #     region: europe              # europe | us | china | global
 #     summary: "One sentence."
+# beyond:                         # optional, 1–3 items from neighbouring industries, shown as the
+#   - title: "Short headline"     # weekly.beyondTitle box (e.g. "Beyond Solar") under the article body
+#     href: https://source.example/article   # the original source; add it to sources too
+#     tech: "Offshore wind"       # short label
+#     region: europe
+#     summary: "One sentence, with the link to our industry where there is one."
 # keyPoints: 5 lines starting with a theme ("Money: …", "Security: …"), shown as "The week in brief"
 # facts: "Week covered" first, then 4–5 key numbers of the week ("At a glance")
 # Reviews only:

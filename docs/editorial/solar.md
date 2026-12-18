@@ -16,3 +16,17 @@
 **Directory**: companies, not products. Use `pricing` for the company type (listed / private / start-up) and
 `platforms` for the customers it serves (utility, C&I, residential, off-grid). Leave plans, open-source and
 getting-started fields empty.
+
+## Beyond Solar (weekly)
+
+Every weekly may end with a **Beyond Solar** box (`beyond` in the frontmatter): 1–3 short items on wind,
+hydrogen and other clean energy that a solar reader should know about.
+
+- **Priority:** wind first (onshore and offshore auctions, large projects, PPAs, policy), then hydrogen,
+  hydro and pumped storage, geothermal and marine energy.
+- **Selection:** prefer stories that touch solar: hybrid wind-solar-storage plants, joint auctions, grid
+  and curtailment, corporate PPAs, developers active in both technologies, trade fairs.
+- **Format:** one headline and one sentence each, linking to the original source (also listed in
+  `sources`). No own article is needed; write one only for an exceptional story.
+- **Share:** keep other renewables to roughly a tenth of the site's output. They complement the solar
+  coverage and do not replace it.

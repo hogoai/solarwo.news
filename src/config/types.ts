@@ -90,6 +90,8 @@ export interface SiteConfig {
   weekly: {
     name: string; // e.g. "AIWO Global AI Weekly"
     pageTitle: string; // e.g. "Weekly: the week in AI"
+    beyondTitle: string; // heading of the optional box with news from neighbouring industries, e.g. "Beyond Solar"
+    beyondIntro: string; // one sentence under that heading
   };
 
   technology: {

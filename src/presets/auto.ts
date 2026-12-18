@@ -42,6 +42,8 @@ export default defineSite({
   weekly: {
     name: 'AUTOWO Global Auto Weekly',
     pageTitle: 'Weekly: the week in automotive',
+    beyondTitle: 'Beyond Cars',
+    beyondIntro: 'Rail, trucks, shipping and other mobility news worth knowing this week.',
   },
 
   technology: {

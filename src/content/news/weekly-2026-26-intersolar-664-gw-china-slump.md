@@ -17,6 +17,9 @@ sources:
   - https://www.iberdrola.com/press-room/news/detail/iberdrola-inaugurates-fenix-largest-photovoltaic-plant-italy-with-243-mw
   - https://mercomindia.com/jupiter-commissions-1-25-gw-topcon-solar-cell-manufacturing-facility
   - https://www.pv-tech.org/intersolar-europe-2026-domestic-solar-manufacturing-disruptor-fronius-pushes-eu/
+  - https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2026/20260625_WindInno.html
+  - https://www.power-technology.com/newsletters/equinor-end-offshore-wind-japan
+  - https://offshorewind.nwf.org/seabreeze-june-2026-2/
 image: /images/news/weekly-2026-26-intersolar-664-gw-china-slump.jpg
 imageAlt: "Illustration: a trade-fair lanyard badge for Intersolar Europe Week 26 hanging over a stylised Munich skyline, with five enamel pins on the lanyard, one for each of the week's stories: a trophy, a globe with 3 TW, a hall ticket, a falling arrow and a phoenix"
 imageCredit: "Illustration: solarwo.news"
@@ -41,6 +44,22 @@ picks:
     href: /news/iberdrola-fenix-243-mw-sicily-italy-largest-solar/
     region: europe
     summary: "More than 413,000 bifacial modules in Sicily, with most of the output sold to Italian companies."
+beyond:
+  - title: "Germany awards 2.5 GW of onshore wind in a heavily oversubscribed auction"
+    href: https://www.bundesnetzagentur.de/SharedDocs/Pressemitteilungen/EN/2026/20260625_WindInno.html
+    tech: "Onshore wind"
+    region: europe
+    summary: "628 bids for 6.4 GW competed for 2.5 GW; 270 projects won. The same day, the innovation auction went entirely to solar-plus-storage projects."
+  - title: "Equinor quits offshore wind in Japan"
+    href: https://www.power-technology.com/newsletters/equinor-end-offshore-wind-japan
+    tech: "Offshore wind"
+    region: global
+    summary: "After failing to win any lease since 2018, the Norwegian group will close its Tokyo office by the end of 2026 and focus on integrated power markets."
+  - title: "California moves to sue over the termination of the Morro Bay offshore wind lease"
+    href: https://offshorewind.nwf.org/seabreeze-june-2026-2/
+    tech: "Offshore wind"
+    region: us
+    summary: "The state's attorney general and energy commission challenged the federal deal with Golden State Wind to end one of California's floating wind leases."
 keyPoints:
   - "Market: SolarPower Europe counted a record 664 GW of new solar in 2025 and a global fleet above 3 TW, but expects an 8% fall to 612 GW in 2026."
   - "Fair: about 105,000 visitors and 2,650 exhibitors attended The smarter E Europe and Intersolar Europe in Munich, under the theme Renewables 24/7."
