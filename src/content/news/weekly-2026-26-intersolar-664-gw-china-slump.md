@@ -8,7 +8,7 @@ region: global
 issue: 4
 weekStart: 2026-06-22
 weekEnd: 2026-06-26
-tags: [Weekly, Intersolar Europe, Trade fairs, Global market, China, Italy]
+tags: [Weekly, Intersolar Europe, Trade fairs, Global market, China, Italy, Wind]
 sources:
   - https://www.solarpowereurope.org/press-releases/new-report-global-solar-market-hits-new-record-of-664-gw-installation-in-2025-as-global-solar-fleet-passes-3-tw
   - https://www.energyglobal.com/special-reports/23062026/the-smarter-e-europe-announces-award-winners/

@@ -8,7 +8,7 @@ region: global
 issue: 2
 weekStart: 2026-06-08
 weekEnd: 2026-06-12
-tags: [Weekly, Tax credits, Coal, Battery storage, China, M&A]
+tags: [Weekly, Tax credits, Coal, Battery storage, China, M&A, Wind, Hydrogen]
 sources:
   - https://kpmg.com/us/en/taxnewsflash/news/2026/06/court-vacates-notice-2025-42-eliminated-safe-harbor-construction-wind-solar.htm
   - https://ember-energy.org/latest-updates/solar-overtakes-coal-in-us-electricity-for-the-first-month-on-record/?shem=rimspwouoe
