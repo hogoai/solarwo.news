@@ -48,6 +48,7 @@ or through the editor at `/admin/` (see `docs/admin.md`).
 | `src/admin/config.template.yml` | Editor fields for `/admin/`; options (regions, categories …) are filled in from the config at build time |
 | `EDITORIAL.md`, `docs/editorial/<preset>.md` | Editorial rules for all sites, and the focus per site |
 | `docs/article-template.md`, `docs/tool-template.md` | Templates for articles and directory entries |
+| `src/content/fairs/`, `docs/fair-template.md` | Trade fairs page (`/trade-fairs/`, linked in the footer): the industry's key fairs, with dates, our coverage and an offer to organisers (`fairs` in the config) |
 | `src/data/ads.ts` | Banner ads (empty = no banners) |
 
 Generated from the config at build time, so there are no image files to swap per site: favicon, square

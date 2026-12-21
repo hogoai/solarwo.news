@@ -24,6 +24,8 @@ export const GET: APIRoute = () => {
 
   const regions = opts(CONFIG.regions);
   const [news, tools] = [cfg.collections.find((c) => c.name === 'news')!, cfg.collections.find((c) => c.name === 'tools')!];
+  const fairs = cfg.collections.find((c) => c.name === 'fairs');
+  if (fairs) field(fairs, 'region').options = regions;
 
   // News & reviews
   news.view_filters = [

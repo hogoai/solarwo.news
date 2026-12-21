@@ -105,6 +105,12 @@ export interface SiteConfig {
   };
   advertise: { intro: string }; // first paragraph of /advertise/
 
+  // Trade fairs page (/trade-fairs/, linked in the footer). Entries live in src/content/fairs/.
+  fairs: {
+    lead: string; // one sentence under the page title
+    partnerPitch: string; // the offer to fair organisers (media partnership etc.), shown in the box on the page
+  };
+
   regions: Region[]; // display order; put the cross-border bucket ("global") last
 
   news: {

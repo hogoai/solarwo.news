@@ -1,0 +1,179 @@
+---
+// One page per trade fair series: /trade-fairs/<file-name>/ (stable URL; dates move to the next edition).
+import { render } from 'astro:content';
+import Base from '../../layouts/Base.astro';
+import ArticleList from '../../components/ArticleList.astro';
+import FairPartnerBox from '../../components/FairPartnerBox.astro';
+import { SITE, TOPIC, formatDate, ucfirst } from '../../consts';
+import { getArticles, getFairs } from '../../lib/content';
+import { FREQUENCY, coverageFilter, dateBlock, fairDates, isUpcoming, type Fair } from '../../lib/fairs';
+
+export async function getStaticPaths() {
+  const fairs = await getFairs();
+  return fairs.map((fair) => ({ params: { slug: fair.id }, props: { fair, fairs } }));
+}
+
+const { fair, fairs } = Astro.props as { fair: Fair; fairs: Fair[] };
+const d = fair.data;
+const { Content } = await render(fair);
+const upcoming = isUpcoming(fair);
+const coverage = (await getArticles()).filter((a) => coverageFilter(fair)(a.data.tags));
+const others = fairs.filter((f) => f.id !== fair.id && isUpcoming(f)).slice(0, 4);
+const block = dateBlock(fair);
+const fullName = `${d.name}${d.edition ? ` ${d.edition}` : ''}`;
+const status = !upcoming ? 'Recently held' : d.datesConfirmed ? 'Upcoming' : 'Dates to be confirmed';
+
+const jsonLd = [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BusinessEvent',
+    name: fullName,
+    description: d.description,
+    startDate: d.startDate.toISOString().slice(0, 10),
+    endDate: d.endDate.toISOString().slice(0, 10),
+    eventStatus: 'https://schema.org/EventScheduled',
+    eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
+    url: d.website,
+    location: {
+      '@type': 'Place',
+      name: d.venue ?? d.city,
+      address: { '@type': 'PostalAddress', addressLocality: d.city, addressCountry: d.country },
+    },
+    ...(d.organizer && { organizer: { '@type': 'Organization', name: d.organizer } }),
+  },
+  {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: 'Trade Fairs', item: `${SITE.url}/trade-fairs/` },
+      { '@type': 'ListItem', position: 2, name: d.name, item: `${SITE.url}/trade-fairs/${fair.id}/` },
+    ],
+  },
+];
+---
+
+<Base
+  title={`${fullName}: dates, venue & exhibitors`}
+  description={`${fullName}, ${fairDates(fair)} in ${d.city}, ${d.country}. ${d.description}`.slice(0, 300)}
+  jsonLd={jsonLd}
+>
+  <p class="meta crumbs"><a href="/trade-fairs/">{ucfirst(TOPIC)} Trade Fairs</a> /</p>
+
+  <header class="fair-head">
+    <div class="date" style={`border-top-color: var(--${d.region})`} aria-hidden="true">
+      <span class="days">{block.days}</span>
+      <span class="mon">{block.month}</span>
+    </div>
+    <div>
+      <p class="status">
+        <span class:list={['pill', { past: !upcoming }]}>{status}</span>
+        {d.partner && <span class="badge partner">Media partner</span>}
+      </p>
+      <h1>{d.name}{d.edition && <span class="edition"> {d.edition}</span>}</h1>
+      <p class="when">{fairDates(fair)} · {d.city}, {d.country}</p>
+      <p class="lead">{d.description}</p>
+      <p><a class="cta" href={d.website} rel="noopener" target="_blank">Official website <span aria-hidden="true">↗</span></a></p>
+    </div>
+  </header>
+
+  <div class="fair-grid">
+    <div class="fair-main">
+      <div class="prose"><Content /></div>
+
+      {d.topics.length > 0 && (
+        <>
+          <h2>What’s on show</h2>
+          <ul class="topics">{d.topics.map((t) => <li>{t}</li>)}</ul>
+        </>
+      )}
+
+      <h2>Our coverage</h2>
+      <ArticleList entries={coverage} empty={`Our reports from ${d.name} will appear here.`} />
+    </div>
+
+    <aside class="facts" aria-label="Key facts">
+      <dl>
+        <div><dt>Dates</dt><dd>{fairDates(fair)}</dd></div>
+        <div><dt>City</dt><dd>{d.city}, {d.country}</dd></div>
+        {d.venue && <div><dt>Venue</dt><dd>{d.venue}</dd></div>}
+        {d.organizer && <div><dt>Organiser</dt><dd>{d.organizer}</dd></div>}
+        <div><dt>Held</dt><dd>{FREQUENCY[d.frequency]}</dd></div>
+        {d.size && <div><dt>Size</dt><dd>{d.size}</dd></div>}
+        <div><dt>Website</dt><dd><a href={d.website} rel="noopener" target="_blank">{new URL(d.website).hostname.replace(/^www\./, '')}</a></dd></div>
+      </dl>
+      <p class="checked">Facts checked {formatDate(d.updated)}. Please confirm dates on the official website.</p>
+      {d.sources.length > 0 && (
+        <details class="sources">
+          <summary>Sources</summary>
+          <ul>{d.sources.map((s) => <li><a href={s} rel="noopener">{new URL(s).hostname.replace(/^www\./, '')}</a></li>)}</ul>
+        </details>
+      )}
+    </aside>
+  </div>
+
+  {others.length > 0 && (
+    <section class="others" aria-labelledby="others-title">
+      <h2 id="others-title">More upcoming trade fairs</h2>
+      <ul>
+        {others.map((f) => (
+          <li>
+            <a href={`/trade-fairs/${f.id}/`}>{f.data.name}</a>
+            <span class="meta">{fairDates(f)} · {f.data.city}</span>
+          </li>
+        ))}
+      </ul>
+      <p><a href="/trade-fairs/">All trade fairs →</a></p>
+    </section>
+  )}
+
+  <FairPartnerBox />
+</Base>
+
+<style>
+  .crumbs { margin-bottom: 14px; }
+  .fair-head { display: grid; grid-template-columns: 120px minmax(0, 1fr); gap: 28px; align-items: start; margin-bottom: 28px; }
+  .date { display: grid; place-items: center; align-content: center; gap: 4px; min-height: 120px; border-radius: 18px; background: var(--surface); border: 1px solid var(--line); border-top: 5px solid var(--link); text-align: center; }
+  .days { font-family: var(--head); font-size: 1.9rem; font-weight: 800; line-height: 1; }
+  .mon { color: var(--muted); font-size: .85rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+  .status { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 8px; }
+  .pill { padding: 3px 10px; border-radius: 999px; background: color-mix(in srgb, var(--link) 14%, transparent); color: var(--link); font-size: .78rem; font-weight: 750; }
+  .pill.past { background: var(--chip); color: var(--muted); }
+  .badge.partner { background: color-mix(in srgb, var(--coral) 16%, transparent); color: light-dark(#b83a28, #ffab9d); }
+  .fair-head h1 { margin: 0 0 6px; }
+  .edition { color: var(--muted); font-weight: 600; }
+  .when { margin: 0 0 10px; font-size: 1.05rem; font-weight: 700; }
+  .lead { max-width: 70ch; color: var(--muted); margin: 0 0 14px; }
+  .cta { display: inline-flex; gap: 8px; padding: 10px 18px; border-radius: 999px; background: var(--brand); color: #fff; font-weight: 700; text-decoration: none; }
+  .cta:hover { background: var(--brand-2); }
+
+  .fair-grid { display: grid; grid-template-columns: minmax(0, 1fr) 300px; gap: 36px; align-items: start; }
+  .fair-main h2 { font-family: var(--head); font-size: 1.25rem; margin: 28px 0 12px; }
+  .fair-main .prose :global(p:first-child) { margin-top: 0; }
+  .topics { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; }
+  .topics li { padding: 5px 12px; border-radius: 999px; background: var(--chip); font-size: .88rem; font-weight: 600; }
+  .facts { position: sticky; top: 90px; padding: 18px 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  .facts dl { margin: 0; }
+  .facts dl div { padding: 9px 0; border-bottom: 1px solid var(--line); }
+  .facts dt { color: var(--muted); font-size: .75rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; }
+  .facts dd { margin: 2px 0 0; font-weight: 600; }
+  .checked { margin: 12px 0 0; color: var(--muted); font-size: .8rem; }
+  .sources { margin-top: 8px; font-size: .85rem; }
+  .sources ul { margin: 6px 0 0; padding-left: 18px; }
+
+  .others { margin-top: 40px; }
+  .others h2 { font-family: var(--head); font-size: 1.25rem; }
+  .others ul { margin: 0; padding: 0; list-style: none; }
+  .others li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 10px 0; border-bottom: 1px solid var(--line); }
+  .others a { font-weight: 700; }
+  .others .meta { color: var(--muted); font-size: .9rem; }
+
+  @media (max-width: 860px) {
+    .fair-grid { grid-template-columns: 1fr; }
+    .facts { position: static; }
+  }
+  @media (max-width: 560px) {
+    .fair-head { grid-template-columns: 82px minmax(0, 1fr); gap: 16px; }
+    .date { min-height: 86px; }
+    .days { font-size: 1.3rem; }
+  }
+</style>

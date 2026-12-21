@@ -242,3 +242,43 @@ collections:
       - { name: featured, label: Featured on homepage, widget: boolean, default: false }
       - { name: draft, label: "Draft (not published)", widget: boolean, default: false }
       - { name: body, label: Overview, widget: markdown, required: false }
+
+  # Trade fairs (/trade-fairs/): one entry per fair series. After a fair, change the dates to the next edition.
+  - name: fairs
+    label: Trade fairs
+    label_singular: Trade fair
+    folder: src/content/fairs
+    extension: md
+    format: frontmatter
+    create: true
+    delete: true
+    slug: "{{slug}}"
+    identifier_field: name
+    summary: "{{name}} — {{startDate | date('YYYY-MM-DD')}} · {{city}}"
+    sortable_fields:
+      fields: [startDate, name]
+      default: { field: startDate, direction: ascending }
+    preview_path: "trade-fairs/{{slug}}/"
+    fields:
+      - { name: name, label: "Name (e.g. Intersolar Europe)", widget: string }
+      - { name: edition, label: "Edition (e.g. 2027)", widget: string, required: false }
+      - { name: startDate, label: First day, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+      - { name: endDate, label: Last day, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+      - { name: datesConfirmed, label: "Dates confirmed by the organiser", widget: boolean, default: true }
+      - { name: city, label: City, widget: string }
+      - { name: country, label: Country, widget: string }
+      - { name: region, label: "Region (filled in from site.config)", widget: select, options: [] }
+      - { name: venue, label: "Venue (e.g. Messe München)", widget: string, required: false }
+      - { name: organizer, label: Organiser, widget: string, required: false }
+      - { name: website, label: Official website, widget: string, pattern: ["^https?://", "Must start with https://"] }
+      - { name: frequency, label: Held, widget: select, default: annual, options: [{ label: "Every year", value: annual }, { label: "Every two years", value: biennial }, { label: "Irregular", value: other }] }
+      - { name: description, label: "Summary (20–320 characters)", widget: text, minlength: 20, maxlength: 320 }
+      - { name: topics, label: "Topics (3–6 short labels)", widget: list, required: false }
+      - { name: size, label: "Size, with year (e.g. 3,000+ exhibitors · 110,000 visitors (2025))", widget: string, required: false }
+      - { name: tag, label: "News tag of our coverage (e.g. Intersolar Europe)", widget: string, required: false }
+      - { name: partner, label: "We are an official media partner", widget: boolean, default: false }
+      - { name: featured, label: "Highlight at the top of the list", widget: boolean, default: false }
+      - { name: sources, label: "Sources (pages used to check the dates)", widget: list, min: 1 }
+      - { name: updated, label: Facts checked on, widget: datetime, time_format: false, format: "YYYY-MM-DD" }
+      - { name: draft, label: "Draft (not published)", widget: boolean, default: false }
+      - { name: body, label: "About the fair (optional, a few paragraphs)", widget: markdown, required: false }

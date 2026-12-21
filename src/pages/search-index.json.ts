@@ -1,5 +1,6 @@
 import type { APIRoute } from 'astro';
-import { getArticles, getTools } from '../lib/content';
+import { getArticles, getFairs, getTools } from '../lib/content';
+import { fairDates } from '../lib/fairs';
 import { label, TOOL_SUBCATEGORIES, DIR } from '../consts';
 
 // Build-time search index for the site search (/search/). Regenerated on every build,
@@ -16,7 +17,7 @@ const plain = (md: string | undefined) =>
     .slice(0, 4000);
 
 export const GET: APIRoute = async () => {
-  const [articles, tools] = await Promise.all([getArticles(), getTools()]);
+  const [articles, tools, fairs] = await Promise.all([getArticles(), getTools(), getFairs()]);
   const items = [
     ...articles.map((a) => ({
       type: a.data.kind === 'news' ? 'News' : label(a.data.kind),
@@ -28,6 +29,17 @@ export const GET: APIRoute = async () => {
       date: a.data.date.toISOString().slice(0, 10),
       tags: a.data.tags,
       text: plain(a.body),
+    })),
+    ...fairs.map((f) => ({
+      type: 'Trade fair',
+      title: f.data.name,
+      url: `/trade-fairs/${f.id}/`,
+      description: f.data.description,
+      meta: `${fairDates(f)} · ${f.data.city}, ${f.data.country}`,
+      region: f.data.region,
+      date: f.data.startDate.toISOString().slice(0, 10),
+      tags: [...f.data.topics, ...(f.data.tag ? [f.data.tag] : [])],
+      text: plain(f.body),
     })),
     ...tools.map((t) => {
       const subcategory = t.data.subcategory && TOOL_SUBCATEGORIES[t.data.category].find((s) => s.id === t.data.subcategory)?.label;
