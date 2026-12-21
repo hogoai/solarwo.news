@@ -103,4 +103,33 @@ const tools = defineCollection({
   }),
 });
 
-export const collections = { news, tools };
+// Trade fairs: one Markdown file per fair series in src/content/fairs/ (URL /trade-fairs/<file-name>/).
+// Update the dates to the next edition after each fair; the file name (URL) stays the same.
+const fairs = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/fairs' }),
+  schema: z.object({
+    name: z.string().min(2), // e.g. "Intersolar Europe"
+    edition: z.string().optional(), // e.g. "2027" or "40th edition"
+    startDate: z.coerce.date(), // next (or most recent) edition
+    endDate: z.coerce.date(),
+    datesConfirmed: z.boolean().default(true), // false → shown as "dates to be confirmed"
+    city: z.string(),
+    country: z.string(),
+    region: z.enum(REGIONS), // where the fair takes place; outside the focus regions → the global bucket
+    venue: z.string().optional(), // e.g. "Messe München"
+    organizer: z.string().optional(),
+    website: z.string().url(),
+    frequency: z.enum(['annual', 'biennial', 'other']).default('annual'),
+    description: z.string().min(20).max(320), // one or two sentences: what the fair is and why it matters
+    topics: z.array(z.string()).default([]), // 3–6 short topic labels shown as chips
+    size: z.string().optional(), // e.g. "3,000+ exhibitors · 110,000 visitors (2025)", with the year of the figure
+    tag: z.string().optional(), // news tag of our coverage, e.g. "Intersolar Europe" → related articles on the fair page
+    partner: z.boolean().default(false), // we are an official media partner → "Media partner" badge
+    featured: z.boolean().default(false), // highlighted in the list on the trade-fairs page
+    sources: z.array(z.string().url()).min(1), // pages used to check dates and facts
+    updated: z.coerce.date(), // date the facts were last checked
+    draft: z.boolean().default(false),
+  }),
+});
+
+export const collections = { news, tools, fairs };

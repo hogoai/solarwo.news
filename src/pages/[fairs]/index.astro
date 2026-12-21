@@ -1,0 +1,195 @@
+---
+// /<fairs slug>/ (default /trade-fairs/; /auto-shows/ on autowo) — the industry's key fairs worldwide.
+// Entries: src/content/fairs/. Name and URL come from site.config → fairs.
+// Upcoming fairs are grouped by month; fairs that have just taken place follow below with our coverage.
+import Base from '../../layouts/Base.astro';
+import FairPartnerBox from '../../components/FairPartnerBox.astro';
+import { CONFIG, FAIRS, SITE, fairsUrl, ucfirst } from '../../consts';
+import { getArticles, getFairs } from '../../lib/content';
+import { coverageFilter, dateBlock, fairDates, isUpcoming } from '../../lib/fairs';
+
+export function getStaticPaths() {
+  return [{ params: { fairs: FAIRS.slug } }];
+}
+
+const fairs = await getFairs();
+const articles = await getArticles();
+const coverageCount = (f: (typeof fairs)[number]) => articles.filter((a) => coverageFilter(f)(a.data.tags)).length;
+
+const upcoming = fairs.filter((f) => isUpcoming(f));
+const past = fairs.filter((f) => !isUpcoming(f)).reverse();
+
+// Group upcoming fairs by the month they start in
+const monthKey = (d: Date) => d.toISOString().slice(0, 7);
+const monthName = (d: Date) => d.toLocaleDateString('en-GB', { month: 'long', year: 'numeric', timeZone: 'UTC' });
+const months: { id: string; name: string; items: typeof fairs }[] = [];
+for (const f of upcoming) {
+  const id = monthKey(f.data.startDate);
+  if (months.at(-1)?.id !== id) months.push({ id, name: monthName(f.data.startDate), items: [] });
+  months.at(-1)!.items.push(f);
+}
+
+// Region filter: only regions that have fairs, in site order
+const regionsInUse = CONFIG.regions.filter((r) => fairs.some((f) => f.data.region === r.id));
+
+const title = FAIRS.title;
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: `${title} — ${SITE.title}`,
+  itemListElement: upcoming.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}${fairsUrl(f.id)}`, name: f.data.name })),
+};
+---
+
+<Base title={`${title}: dates and venues worldwide`} description={CONFIG.fairs.lead} jsonLd={jsonLd}>
+  <header class="fairs-head">
+    <p class="kicker">{FAIRS.navLabel}</p>
+    <h1>{title}</h1>
+    <p class="lead">{CONFIG.fairs.lead}</p>
+    {regionsInUse.length > 1 && (
+      <div class="region-filter" role="group" aria-label="Filter by region">
+        <button type="button" data-region="" aria-pressed="true">All <span>{fairs.length}</span></button>
+        {regionsInUse.map((r) => (
+          <button type="button" data-region={r.id} aria-pressed="false">
+            {r.global ? 'Rest of world' : r.label} <span>{fairs.filter((f) => f.data.region === r.id).length}</span>
+          </button>
+        ))}
+      </div>
+    )}
+  </header>
+
+  {fairs.length === 0 && <p class="empty">The {FAIRS.singular} calendar is coming soon.</p>}
+
+  {months.map((m) => (
+    <section class="month" aria-labelledby={`fm-${m.id}`} data-month>
+      <h2 class="month-head" id={`fm-${m.id}`}>{m.name}</h2>
+      <ul class="fairs">
+        {m.items.map((f) => {
+          const d = dateBlock(f);
+          const n = coverageCount(f);
+          return (
+            <li class:list={['fair', { featured: f.data.featured }]} data-region={f.data.region}>
+              <div class="date" style={`border-top-color: var(--${f.data.region})`} aria-hidden="true">
+                <span class="days">{d.days}</span>
+                <span class="mon">{d.month}</span>
+              </div>
+              <div class="body">
+                <p class="where">
+                  <span class:list={['badge', f.data.region]}>{f.data.country}</span>
+                  {f.data.city}{f.data.venue && ` · ${f.data.venue}`}
+                </p>
+                <h3>
+                  <a href={fairsUrl(f.id)}>{f.data.name}{f.data.edition && <span class="edition"> {f.data.edition}</span>}</a>
+                  {f.data.partner && <span class="badge partner">Media partner</span>}
+                </h3>
+                <p class="when">{fairDates(f)}{f.data.frequency === 'biennial' && ' · every two years'}</p>
+                <p class="desc">{f.data.description}</p>
+                {f.data.topics.length > 0 && (
+                  <ul class="topics">{f.data.topics.slice(0, 5).map((t) => <li>{t}</li>)}</ul>
+                )}
+              </div>
+              <div class="links">
+                <a class="more" href={fairsUrl(f.id)}>Details{n > 0 && ` · ${n} ${n === 1 ? 'report' : 'reports'}`}</a>
+                <a class="site" href={f.data.website} rel="noopener" target="_blank">Official site ↗</a>
+              </div>
+            </li>
+          );
+        })}
+      </ul>
+    </section>
+  ))}
+
+  {past.length > 0 && (
+    <section class="past" aria-labelledby="past-title" data-month>
+      <h2 class="month-head" id="past-title">Recently held</h2>
+      <ul class="past-list">
+        {past.map((f) => {
+          const n = coverageCount(f);
+          return (
+            <li data-region={f.data.region}>
+              <a href={fairsUrl(f.id)}>{f.data.name}{f.data.edition && ` ${f.data.edition}`}</a>
+              <span class="meta">{fairDates(f)} · {f.data.city}, {f.data.country}{n > 0 && ` · ${n} ${n === 1 ? 'report' : 'reports'}`}</span>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="note">Dates are updated to the next edition once the organiser announces them.</p>
+    </section>
+  )}
+
+  <FairPartnerBox />
+  <p class="disclaimer">Dates and venues are checked against the organisers’ websites; please confirm on the official site before you travel. Listing a {FAIRS.singular} is free and independent of any partnership; media partners are marked.</p>
+</Base>
+
+<script>
+  // Region filter (works without JavaScript too: everything is shown by default)
+  const buttons = [...document.querySelectorAll<HTMLButtonElement>('.region-filter button')];
+  const items = [...document.querySelectorAll<HTMLElement>('[data-region]:is(li)')];
+  const groups = [...document.querySelectorAll<HTMLElement>('[data-month]')];
+  const apply = (region: string) => {
+    buttons.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.region === region)));
+    items.forEach((li) => (li.hidden = Boolean(region) && li.dataset.region !== region));
+    groups.forEach((g) => (g.hidden = ![...g.querySelectorAll<HTMLElement>('li[data-region]')].some((li) => !li.hidden)));
+    const url = new URL(location.href);
+    if (region) url.searchParams.set('region', region);
+    else url.searchParams.delete('region');
+    history.replaceState(null, '', url);
+  };
+  buttons.forEach((b) => b.addEventListener('click', () => apply(b.dataset.region ?? '')));
+  const initial = new URL(location.href).searchParams.get('region');
+  if (initial && buttons.some((b) => b.dataset.region === initial)) apply(initial);
+</script>
+
+<style>
+  .fairs-head { margin-bottom: 8px; }
+  .kicker { margin: 0 0 6px; color: var(--link); font-size: .78rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+  .fairs-head h1 { margin: 0 0 8px; }
+  .lead { max-width: 70ch; color: var(--muted); }
+  .region-filter { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .region-filter button { display: inline-flex; align-items: center; gap: 8px; padding: 7px 8px 7px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--ink); font: inherit; font-size: .9rem; font-weight: 650; cursor: pointer; }
+  .region-filter button span { min-width: 22px; padding: 1px 7px; border-radius: 999px; background: var(--chip); font-size: .75rem; text-align: center; }
+  .region-filter button[aria-pressed='true'] { border-color: var(--brand); background: var(--brand); color: #fff; }
+  .region-filter button[aria-pressed='true'] span { background: color-mix(in srgb, #fff 20%, transparent); }
+
+  .month { margin-top: 30px; }
+  .month-head { position: relative; margin: 0; padding: 12px 0 10px; border-bottom: 2px solid var(--ink); font-family: var(--head); font-size: 1.3rem; letter-spacing: -.01em; }
+  .month-head::before { content: ''; position: absolute; left: 0; top: -1px; width: 56px; height: 4px; border-radius: 0 0 3px 3px; background: var(--link); }
+
+  .fairs { margin: 0; padding: 0; list-style: none; }
+  .fair { display: grid; grid-template-columns: 96px minmax(0, 1fr) auto; gap: 20px; align-items: start; padding: 20px 0; border-bottom: 1px solid var(--line); }
+  .fair:last-child { border-bottom: 0; }
+  .fair.featured { margin: 10px 0; padding: 20px; border: 1px solid color-mix(in srgb, var(--link) 35%, var(--line)); border-radius: 16px; background: var(--surface); }
+  .date { display: grid; place-items: center; align-content: center; gap: 2px; min-height: 86px; padding: 10px 6px; border-radius: 14px; background: var(--surface); border: 1px solid var(--line); border-top: 4px solid var(--link); text-align: center; }
+  .days { font-family: var(--head); font-size: 1.45rem; font-weight: 800; line-height: 1.05; }
+  .mon { color: var(--muted); font-size: .78rem; font-weight: 700; text-transform: uppercase; letter-spacing: .03em; }
+  .where { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 6px; color: var(--muted); font-size: .88rem; }
+  .fair h3 { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; margin: 0 0 4px; font-family: var(--head); font-size: 1.2rem; line-height: 1.25; }
+  .fair h3 a { color: var(--ink); text-decoration: none; }
+  .fair h3 a:hover { color: var(--link); }
+  .edition { color: var(--muted); font-weight: 600; }
+  .badge.partner { background: color-mix(in srgb, var(--coral) 16%, transparent); color: light-dark(#b83a28, #ffab9d); }
+  .when { margin: 0 0 6px; font-weight: 650; font-size: .92rem; }
+  .desc { margin: 0; color: var(--muted); line-height: 1.5; max-width: 72ch; }
+  .topics { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0 0; padding: 0; list-style: none; }
+  .topics li { padding: 3px 10px; border-radius: 999px; background: var(--chip); font-size: .78rem; font-weight: 600; }
+  .links { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding-top: 2px; white-space: nowrap; font-size: .9rem; }
+  .more { font-weight: 700; }
+  .site { color: var(--muted); }
+
+  .past { margin-top: 36px; }
+  .past-list { margin: 0; padding: 0; list-style: none; }
+  .past-list li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 16px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+  .past-list a { font-weight: 700; }
+  .past-list .meta { color: var(--muted); font-size: .9rem; }
+  .note, .disclaimer { color: var(--muted); font-size: .85rem; }
+  .disclaimer { margin-top: 14px; }
+  [hidden] { display: none !important; }
+
+  @media (max-width: 720px) {
+    .fair { grid-template-columns: 72px minmax(0, 1fr); gap: 14px; }
+    .links { grid-column: 2; flex-direction: row; align-items: center; gap: 16px; }
+    .date { min-height: 72px; }
+    .days { font-size: 1.15rem; }
+    .fair h3 { font-size: 1.08rem; }
+  }
+</style>

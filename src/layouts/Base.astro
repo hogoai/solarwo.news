@@ -1,5 +1,5 @@
 ---
-import { SITE, DIR, CONFIG, FOCUS_REGIONS } from '../consts';
+import { SITE, DIR, CONFIG, FOCUS_REGIONS, FAIRS, fairsUrl } from '../consts';
 // Fonts are bundled and served from the site itself (no requests to Google Fonts → GDPR-safe)
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
@@ -116,7 +116,7 @@ const nav = [
       <div class="wrap footer-inner">
         <p><strong>{SITE.title}</strong> — {SITE.tagline}</p>
         <p>
-          <a href="/about/">About</a> · <a href="/about/#contact">Contact</a> ·
+          <a href="/about/">About</a> · <a href="/about/#contact">Contact</a> · <a href={fairsUrl()}>{FAIRS.navLabel}</a> ·
           <a href="/tags/">Tags</a> · <a href="/launches/">Launches</a> · <a href="/advertise/">Advertise</a> · <a href="/rss.xml">RSS</a>
         </p>
       </div>

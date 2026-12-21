@@ -14,6 +14,12 @@ export async function getArticles(kind?: string) {
 const TOOL_SLUG = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 const RESERVED_TOOL_SLUGS = new Set<string>([...TOOL_CATEGORIES, 'category', 'compare', 'alternatives', 'page', 'new', 'all']);
 
+export async function getFairs() {
+  return (await getCollection('fairs', ({ data }) => !data.draft)).sort(
+    (a, b) => a.data.startDate.getTime() - b.data.startDate.getTime(),
+  );
+}
+
 export async function getTools() {
   const all = await getCollection('tools', ({ data }) => !data.draft);
   for (const t of all) {

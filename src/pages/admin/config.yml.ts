@@ -3,7 +3,7 @@
 import type { APIRoute } from 'astro';
 import { parse, stringify } from 'yaml';
 import template from '../../admin/config.template.yml?raw';
-import { CONFIG, DIR, SITE } from '../../consts';
+import { CONFIG, DIR, SITE, FAIRS, ucfirst } from '../../consts';
 
 type Field = { name: string; label?: string; options?: unknown; default?: unknown; fields?: Field[]; [k: string]: unknown };
 type Collection = { name: string; label?: string; label_singular?: string; preview_path?: string; fields: Field[]; view_filters?: unknown[]; [k: string]: unknown };
@@ -24,6 +24,13 @@ export const GET: APIRoute = () => {
 
   const regions = opts(CONFIG.regions);
   const [news, tools] = [cfg.collections.find((c) => c.name === 'news')!, cfg.collections.find((c) => c.name === 'tools')!];
+  const fairs = cfg.collections.find((c) => c.name === 'fairs');
+  if (fairs) {
+    field(fairs, 'region').options = regions;
+    fairs.label = FAIRS.navLabel;
+    fairs.label_singular = ucfirst(FAIRS.singular);
+    fairs.preview_path = `${FAIRS.slug}/{{slug}}/`;
+  }
 
   // News & reviews
   news.view_filters = [

@@ -1,0 +1,29 @@
+---
+// Offer to fair organisers (text from site.config → fairs.partnerPitch)
+import { CONFIG, FAIRS, SITE } from '../consts';
+const subject = encodeURIComponent(`Media partnership – ${SITE.title}`);
+---
+
+<aside class="partner-box" aria-labelledby="partner-title">
+  <div>
+    <p class="partner-kicker">For {FAIRS.singular} organisers</p>
+    <h2 id="partner-title">Partner with {SITE.title}</h2>
+    <p>{CONFIG.fairs.partnerPitch}</p>
+  </div>
+  <div class="partner-actions">
+    <a class="partner-cta" href={`mailto:${SITE.email}?subject=${subject}`}>Talk to us <span aria-hidden="true">→</span></a>
+    <a class="partner-more" href="/advertise/">Advertising options</a>
+  </div>
+</aside>
+
+<style>
+  .partner-box { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 18px 32px; align-items: center; margin: 40px 0 8px; padding: clamp(22px, 3vw, 32px); border-radius: 18px; background: linear-gradient(118deg, var(--hero-from), var(--hero-to)); color: color-mix(in srgb, var(--accent) 6%, #fff); }
+  .partner-kicker { margin: 0 0 6px; color: var(--accent); font-size: .78rem; font-weight: 750; letter-spacing: .08em; text-transform: uppercase; }
+  .partner-box h2 { margin: 0 0 8px; font-family: var(--head); font-size: 1.35rem; color: #fff; }
+  .partner-box p { margin: 0; line-height: 1.55; max-width: 68ch; }
+  .partner-actions { display: flex; flex-direction: column; gap: 10px; align-items: flex-start; }
+  .partner-cta { display: inline-flex; gap: 10px; padding: 12px 20px; border-radius: 999px; background: var(--accent); color: var(--brand); font-weight: 750; text-decoration: none; white-space: nowrap; }
+  .partner-cta:hover { background: color-mix(in srgb, var(--accent) 60%, #fff); }
+  .partner-more { color: color-mix(in srgb, var(--accent) 70%, #fff); font-size: .9rem; }
+  @media (max-width: 720px) { .partner-box { grid-template-columns: 1fr; } }
+</style>
