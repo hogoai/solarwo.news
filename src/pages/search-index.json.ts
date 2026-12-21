@@ -1,7 +1,7 @@
 import type { APIRoute } from 'astro';
 import { getArticles, getFairs, getTools } from '../lib/content';
 import { fairDates } from '../lib/fairs';
-import { label, TOOL_SUBCATEGORIES, DIR } from '../consts';
+import { label, TOOL_SUBCATEGORIES, DIR, FAIRS, fairsUrl, ucfirst } from '../consts';
 
 // Build-time search index for the site search (/search/). Regenerated on every build,
 // so new articles and tools are searchable as soon as they are published.
@@ -31,9 +31,9 @@ export const GET: APIRoute = async () => {
       text: plain(a.body),
     })),
     ...fairs.map((f) => ({
-      type: 'Trade fair',
+      type: ucfirst(FAIRS.singular),
       title: f.data.name,
-      url: `/trade-fairs/${f.id}/`,
+      url: fairsUrl(f.id),
       description: f.data.description,
       meta: `${fairDates(f)} · ${f.data.city}, ${f.data.country}`,
       region: f.data.region,

@@ -1,12 +1,12 @@
 ---
 // Offer to fair organisers (text from site.config → fairs.partnerPitch)
-import { CONFIG, SITE } from '../consts';
+import { CONFIG, FAIRS, SITE } from '../consts';
 const subject = encodeURIComponent(`Media partnership – ${SITE.title}`);
 ---
 
 <aside class="partner-box" aria-labelledby="partner-title">
   <div>
-    <p class="partner-kicker">For trade fair organisers</p>
+    <p class="partner-kicker">For {FAIRS.singular} organisers</p>
     <h2 id="partner-title">Partner with {SITE.title}</h2>
     <p>{CONFIG.fairs.partnerPitch}</p>
   </div>

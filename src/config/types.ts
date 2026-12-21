@@ -107,6 +107,10 @@ export interface SiteConfig {
 
   // Trade fairs page (/trade-fairs/, linked in the footer). Entries live in src/content/fairs/.
   fairs: {
+    slug?: string; // URL folder, default "trade-fairs"; e.g. "auto-shows" → /auto-shows/
+    navLabel?: string; // footer link and page kicker, default "Trade Fairs"; e.g. "Auto Shows"
+    title?: string; // page heading, default "<Topic> Trade Fairs"; e.g. "Auto Shows"
+    singular?: string; // in sentences, default "trade fair"; e.g. "auto show"
     lead: string; // one sentence under the page title
     partnerPitch: string; // the offer to fair organisers (media partnership etc.), shown in the box on the page
   };

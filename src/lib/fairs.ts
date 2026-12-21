@@ -1,4 +1,4 @@
-// Helpers for the trade-fair pages (/trade-fairs/).
+// Helpers for the trade-fair pages (/trade-fairs/, or the slug set in site.config → fairs).
 import type { CollectionEntry } from 'astro:content';
 import { tagSlug } from '../consts';
 

@@ -63,9 +63,13 @@ export default defineSite({
   },
 
   fairs: {
-    lead: 'The key automotive trade fairs and motor shows in Europe, the US, China and beyond, with dates, venues and our coverage.',
+    slug: 'auto-shows',
+    navLabel: 'Auto Shows',
+    title: 'Auto Shows',
+    singular: 'auto show',
+    lead: 'The key auto shows and automotive trade fairs in Europe, the US, China and beyond, with dates, venues and our coverage.',
     partnerPitch:
-      'Organising an automotive trade fair or motor show? We work with organisers as a media partner: English-language previews and on-site reporting, event listings, banners and newsletter features that reach carmakers, suppliers and buyers in Europe, the US and China — including Chinese companies exhibiting abroad.',
+      'Organising an auto show or automotive trade fair? We work with organisers as a media partner: English-language previews and on-site reporting, event listings, banners and newsletter features that reach carmakers, suppliers and buyers in Europe, the US and China — including Chinese companies exhibiting abroad.',
   },
 
   regions: [

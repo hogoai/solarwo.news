@@ -1,6 +1,6 @@
 # Trade fair entry template
 
-One Markdown file per fair series in `src/content/fairs/`. The file name is the URL:
+One Markdown file per fair series in `src/content/fairs/`. The file name is the URL (folder `trade-fairs`, or `fairs.slug` from site.config, e.g. `auto-shows`):
 `src/content/fairs/intersolar-europe.md` → `/trade-fairs/intersolar-europe/`. Never rename a published file;
 after each fair, change the dates (and `edition`) to the next edition instead.
 

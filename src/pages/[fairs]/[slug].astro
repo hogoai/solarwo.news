@@ -1,16 +1,16 @@
 ---
-// One page per trade fair series: /trade-fairs/<file-name>/ (stable URL; dates move to the next edition).
+// One page per fair series: /<fairs slug>/<file-name>/ (stable URL; dates move to the next edition).
 import { render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import ArticleList from '../../components/ArticleList.astro';
 import FairPartnerBox from '../../components/FairPartnerBox.astro';
-import { SITE, TOPIC, formatDate, ucfirst } from '../../consts';
+import { FAIRS, SITE, fairsUrl, formatDate } from '../../consts';
 import { getArticles, getFairs } from '../../lib/content';
 import { FREQUENCY, coverageFilter, dateBlock, fairDates, isUpcoming, type Fair } from '../../lib/fairs';
 
 export async function getStaticPaths() {
   const fairs = await getFairs();
-  return fairs.map((fair) => ({ params: { slug: fair.id }, props: { fair, fairs } }));
+  return fairs.map((fair) => ({ params: { fairs: FAIRS.slug, slug: fair.id }, props: { fair, fairs } }));
 }
 
 const { fair, fairs } = Astro.props as { fair: Fair; fairs: Fair[] };
@@ -45,8 +45,8 @@ const jsonLd = [
     '@context': 'https://schema.org',
     '@type': 'BreadcrumbList',
     itemListElement: [
-      { '@type': 'ListItem', position: 1, name: 'Trade Fairs', item: `${SITE.url}/trade-fairs/` },
-      { '@type': 'ListItem', position: 2, name: d.name, item: `${SITE.url}/trade-fairs/${fair.id}/` },
+      { '@type': 'ListItem', position: 1, name: FAIRS.navLabel, item: `${SITE.url}${fairsUrl()}` },
+      { '@type': 'ListItem', position: 2, name: d.name, item: `${SITE.url}${fairsUrl(fair.id)}` },
     ],
   },
 ];
@@ -57,7 +57,7 @@ const jsonLd = [
   description={`${fullName}, ${fairDates(fair)} in ${d.city}, ${d.country}. ${d.description}`.slice(0, 300)}
   jsonLd={jsonLd}
 >
-  <p class="meta crumbs"><a href="/trade-fairs/">{ucfirst(TOPIC)} Trade Fairs</a> /</p>
+  <p class="meta crumbs"><a href={fairsUrl()}>{FAIRS.title}</a> /</p>
 
   <header class="fair-head">
     <div class="date" style={`border-top-color: var(--${d.region})`} aria-hidden="true">
@@ -113,16 +113,16 @@ const jsonLd = [
 
   {others.length > 0 && (
     <section class="others" aria-labelledby="others-title">
-      <h2 id="others-title">More upcoming trade fairs</h2>
+      <h2 id="others-title">More upcoming {FAIRS.plural}</h2>
       <ul>
         {others.map((f) => (
           <li>
-            <a href={`/trade-fairs/${f.id}/`}>{f.data.name}</a>
+            <a href={fairsUrl(f.id)}>{f.data.name}</a>
             <span class="meta">{fairDates(f)} · {f.data.city}</span>
           </li>
         ))}
       </ul>
-      <p><a href="/trade-fairs/">All trade fairs →</a></p>
+      <p><a href={fairsUrl()}>All {FAIRS.plural} →</a></p>
     </section>
   )}
 

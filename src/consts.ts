@@ -102,3 +102,14 @@ export const formatDate = (d: Date) =>
 
 export const TOPIC = site.topic; // "AI", "automotive", "solar" …
 export const ucfirst = (s: string) => (s ? s[0]!.toUpperCase() + s.slice(1) : s);
+
+// Trade fairs page: name and URL folder per industry (auto: "Auto Shows" at /auto-shows/)
+const fairsNav = site.fairs.navLabel ?? 'Trade Fairs';
+export const FAIRS = {
+  slug: site.fairs.slug ?? 'trade-fairs',
+  navLabel: fairsNav,
+  title: site.fairs.title ?? `${ucfirst(site.topic)} ${fairsNav}`,
+  singular: site.fairs.singular ?? 'trade fair',
+  plural: fairsNav.toLowerCase(),
+};
+export const fairsUrl = (id?: string) => `/${FAIRS.slug}/${id ? `${id}/` : ''}`;

@@ -125,7 +125,7 @@ const fairs = defineCollection({
     size: z.string().optional(), // e.g. "3,000+ exhibitors · 110,000 visitors (2025)", with the year of the figure
     tag: z.string().optional(), // news tag of our coverage, e.g. "Intersolar Europe" → related articles on the fair page
     partner: z.boolean().default(false), // we are an official media partner → "Media partner" badge
-    featured: z.boolean().default(false), // highlighted at the top of /trade-fairs/
+    featured: z.boolean().default(false), // highlighted in the list on the trade-fairs page
     sources: z.array(z.string().url()).min(1), // pages used to check dates and facts
     updated: z.coerce.date(), // date the facts were last checked
     draft: z.boolean().default(false),

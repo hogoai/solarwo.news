@@ -1,11 +1,16 @@
 ---
-// /trade-fairs/ — the industry's key trade fairs worldwide (entries: src/content/fairs/).
+// /<fairs slug>/ (default /trade-fairs/; /auto-shows/ on autowo) — the industry's key fairs worldwide.
+// Entries: src/content/fairs/. Name and URL come from site.config → fairs.
 // Upcoming fairs are grouped by month; fairs that have just taken place follow below with our coverage.
 import Base from '../../layouts/Base.astro';
 import FairPartnerBox from '../../components/FairPartnerBox.astro';
-import { CONFIG, SITE, TOPIC, ucfirst } from '../../consts';
+import { CONFIG, FAIRS, SITE, fairsUrl, ucfirst } from '../../consts';
 import { getArticles, getFairs } from '../../lib/content';
 import { coverageFilter, dateBlock, fairDates, isUpcoming } from '../../lib/fairs';
+
+export function getStaticPaths() {
+  return [{ params: { fairs: FAIRS.slug } }];
+}
 
 const fairs = await getFairs();
 const articles = await getArticles();
@@ -27,18 +32,18 @@ for (const f of upcoming) {
 // Region filter: only regions that have fairs, in site order
 const regionsInUse = CONFIG.regions.filter((r) => fairs.some((f) => f.data.region === r.id));
 
-const title = `${ucfirst(TOPIC)} Trade Fairs`;
+const title = FAIRS.title;
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'ItemList',
   name: `${title} — ${SITE.title}`,
-  itemListElement: upcoming.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}/trade-fairs/${f.id}/`, name: f.data.name })),
+  itemListElement: upcoming.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: `${SITE.url}${fairsUrl(f.id)}`, name: f.data.name })),
 };
 ---
 
 <Base title={`${title}: dates and venues worldwide`} description={CONFIG.fairs.lead} jsonLd={jsonLd}>
   <header class="fairs-head">
-    <p class="kicker">Trade Fairs</p>
+    <p class="kicker">{FAIRS.navLabel}</p>
     <h1>{title}</h1>
     <p class="lead">{CONFIG.fairs.lead}</p>
     {regionsInUse.length > 1 && (
@@ -53,7 +58,7 @@ const jsonLd = {
     )}
   </header>
 
-  {fairs.length === 0 && <p class="empty">The trade fair calendar is coming soon.</p>}
+  {fairs.length === 0 && <p class="empty">The {FAIRS.singular} calendar is coming soon.</p>}
 
   {months.map((m) => (
     <section class="month" aria-labelledby={`fm-${m.id}`} data-month>
@@ -74,7 +79,7 @@ const jsonLd = {
                   {f.data.city}{f.data.venue && ` · ${f.data.venue}`}
                 </p>
                 <h3>
-                  <a href={`/trade-fairs/${f.id}/`}>{f.data.name}{f.data.edition && <span class="edition"> {f.data.edition}</span>}</a>
+                  <a href={fairsUrl(f.id)}>{f.data.name}{f.data.edition && <span class="edition"> {f.data.edition}</span>}</a>
                   {f.data.partner && <span class="badge partner">Media partner</span>}
                 </h3>
                 <p class="when">{fairDates(f)}{f.data.frequency === 'biennial' && ' · every two years'}</p>
@@ -84,7 +89,7 @@ const jsonLd = {
                 )}
               </div>
               <div class="links">
-                <a class="more" href={`/trade-fairs/${f.id}/`}>Details{n > 0 && ` · ${n} ${n === 1 ? 'report' : 'reports'}`}</a>
+                <a class="more" href={fairsUrl(f.id)}>Details{n > 0 && ` · ${n} ${n === 1 ? 'report' : 'reports'}`}</a>
                 <a class="site" href={f.data.website} rel="noopener" target="_blank">Official site ↗</a>
               </div>
             </li>
@@ -102,7 +107,7 @@ const jsonLd = {
           const n = coverageCount(f);
           return (
             <li data-region={f.data.region}>
-              <a href={`/trade-fairs/${f.id}/`}>{f.data.name}{f.data.edition && ` ${f.data.edition}`}</a>
+              <a href={fairsUrl(f.id)}>{f.data.name}{f.data.edition && ` ${f.data.edition}`}</a>
               <span class="meta">{fairDates(f)} · {f.data.city}, {f.data.country}{n > 0 && ` · ${n} ${n === 1 ? 'report' : 'reports'}`}</span>
             </li>
           );
@@ -113,7 +118,7 @@ const jsonLd = {
   )}
 
   <FairPartnerBox />
-  <p class="disclaimer">Dates and venues are checked against the organisers’ websites; please confirm on the official site before you travel. Listing a fair is free and independent of any partnership; media partners are marked.</p>
+  <p class="disclaimer">Dates and venues are checked against the organisers’ websites; please confirm on the official site before you travel. Listing a {FAIRS.singular} is free and independent of any partnership; media partners are marked.</p>
 </Base>
 
 <script>
