@@ -6,7 +6,10 @@ export async function getArticles(kind?: string) {
     'news',
     ({ data }) => !data.draft && (!kind || data.kind === kind),
   );
-  return all.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
+  // Weekly archive editions may be prepared later than the reporting week. Sort covered weeks, not drafting dates.
+  const chronological = (entry: (typeof all)[number]) =>
+    kind === 'weekly' ? (entry.data.weekStart ?? entry.data.date).valueOf() : entry.data.date.valueOf();
+  return all.sort((a, b) => chronological(b) - chronological(a) || (b.data.issue ?? 0) - (a.data.issue ?? 0));
 }
 
 // Tool URLs are /tools/<file name>/ and category pages /tools/<category>/, so both share one namespace.

@@ -17,8 +17,8 @@ const lead = (e: (typeof issues)[number]) => {
   const m = href.match(/^\/news\/([^/]+)\/?$/);
   return (m && bySlug.get(m[1])) || e;
 };
-// Past issues grouped by the month they were published (Berlin time), newest month first,
-// so the archive reads as "December 2026 · November 2026 …" instead of one long list.
+// Group past issues by the month the covered week starts (Berlin time).
+// This keeps retrospective and cross-month editions in their intended archive.
 const monthKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Europe/Berlin', year: 'numeric', month: '2-digit' });
 const monthName = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', month: 'long' });
 const monthShort = new Intl.DateTimeFormat('en-US', { timeZone: 'Europe/Berlin', month: 'short' });
@@ -26,10 +26,11 @@ const yearOf = new Intl.DateTimeFormat('en-GB', { timeZone: 'Europe/Berlin', yea
 type Month = { id: string; name: string; short: string; year: string; items: typeof issues };
 const months: Month[] = [];
 for (const e of past) {
-  const id = monthKey.format(e.data.date).slice(0, 7); // "2026-11"
+  const covered = e.data.weekStart ?? e.data.date;
+  const id = monthKey.format(covered).slice(0, 7); // "2026-11"
   let m = months.at(-1);
   if (!m || m.id !== id) {
-    m = { id, name: monthName.format(e.data.date), short: monthShort.format(e.data.date), year: yearOf.format(e.data.date), items: [] };
+    m = { id, name: monthName.format(covered), short: monthShort.format(covered), year: yearOf.format(covered), items: [] };
     months.push(m);
   }
   m.items.push(e);
@@ -118,7 +119,8 @@ const jsonLd = {
           </header>
           <ul class="issues">
             {m.items.map((e) => {
-              const l = lead(e);
+              // New archival editions have a dedicated editorial cover; retain the lead-story art for legacy issues.
+              const l = e.data.image && e.data.weekEnd && e.data.date > e.data.weekEnd ? e : lead(e);
               return (
                 <li>
                   <a class="thumb-link" href={`/news/${e.id}/`} tabindex="-1" aria-hidden="true">
