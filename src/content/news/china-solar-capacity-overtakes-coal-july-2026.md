@@ -1,7 +1,8 @@
 ---
 title: "Solar overtakes coal as China's largest source of power capacity"
 description: "China's installed solar capacity reached 1,286 GW at the end of July 2026, just above its 1,285 GW of coal plants. Monthly installations recovered to 14.1 GW in July, but additions for the year are still down 61% after last year's rush."
-date: 2026-08-26
+date: 2026-09-01
+updated: 2026-12-27
 kind: news
 category: markets
 region: china
@@ -27,6 +28,8 @@ facts:
   - label: "Solar generation Jan–Jul"
     value: "802.4 TWh (+15.5%)"
 sources:
+  - https://www.nea.gov.cn/20260904/4cd7f6bd4e1f403d830f0c5ee67bb990/c.html
+  - https://www.nea.gov.cn/20260911/b87ec7acd72a4a85979be5a0573bac81/c.html
   - https://www.enerdata.net/publications/daily-energy-news/chinas-installed-solar-capacity-surpasses-coal-first-time.html
   - https://www.scmp.com/economy/china-economy/article/3365985/beyond-coal-chinas-installed-solar-power-capacity-crosses-historic-threshold
   - https://www.pv-magazine.com/2026/09/03/chinas-solar-capacity-hits-1-28-tw-accounts-for-31-5-of-total-power-capacity/
@@ -37,7 +40,7 @@ sources:
   - https://oilprice.com/Latest-Energy-News/World-News/Solar-Overtakes-Coal-as-Chinas-Largest-Power-Source.amp.html
 ---
 
-For decades, coal has been the backbone of China's electricity system. As of the end of July 2026, it is no longer the largest source of installed capacity. According to data from China's National Energy Administration (NEA), the country's solar capacity reached **1,286 GW**, just ahead of **1,285 GW** of coal-fired plants.
+For decades, coal has been the backbone of China's electricity system. As of the end of July 2026, it is no longer the largest source of installed capacity. According to data that China's National Energy Administration (NEA) released on 1 September 2026, the country's solar capacity reached **1,286 GW**, just ahead of **1,285 GW** of coal-fired plants.
 
 ## A historic crossover
 
