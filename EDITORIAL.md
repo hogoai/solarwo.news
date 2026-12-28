@@ -44,6 +44,12 @@ visitors' browsers never contact third-party logo services (GDPR). Logos are use
 company being reported on, never to suggest endorsement. If a company asks us to change or remove its logo,
 we do so promptly.
 
+## External links and internal coverage
+
+When solarwo.news selects a development as a substantive news or technology story, publish an original internal report and use its canonical URL in weekly picks and site navigation. Keep the primary announcement, research paper, regulator document or other reputable source in the article's source list, and link inline where that helps readers verify a claim. An internal report is our coverage of the source; it does not replace the source citation. Do not write a second, substantially duplicate article merely to remove an editorial source link. External research and official sources are part of transparent attribution, not substitutes for our own coverage.
+
+Use external links for attribution and reader verification. Do not remove reputable source links solely out of concern that a normal editorial link will reduce site authority. Qualify links as sponsored when they are paid; use nofollow for untrusted links or other cases where the site should not endorse the destination, not as a blanket setting for citations. For commercial and user-submitted links, follow the disclosure and link qualification rules above.
+
 ## 3. Our own products
 There is no separate "Our products" section. Our own products go through the normal content system:
 
